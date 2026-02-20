@@ -206,6 +206,7 @@ function parseAll() {
           description: parsed.frontmatter?.description || '',
           frontmatter: parsed.frontmatter,
           bodyLength: parsed.body.length,
+          body: parsed.body,
           bodyPreview: parsed.body.slice(0, 500),
           bodyWordCount: parsed.body.split(/\s+/).length,
           headings: extractHeadings(parsed.body),
@@ -223,6 +224,7 @@ function parseAll() {
           name: basename(filePath, '.md'),
           paths: parsed.frontmatter?.paths || null,
           bodyLength: content.length,
+          body: content,
           bodyPreview: content.slice(0, 500),
           headings: extractHeadings(content),
         });
@@ -242,6 +244,7 @@ function parseAll() {
           model: parsed.frontmatter?.model || null,
           frontmatter: parsed.frontmatter,
           bodyLength: content.length,
+          body: content,
           bodyPreview: content.slice(0, 500),
         });
       }
@@ -254,6 +257,7 @@ function parseAll() {
           stars: repoMeta.stars,
           path: rel,
           bodyLength: content.length,
+          body: content,
           bodyPreview: content.slice(0, 1000),
           headings: extractHeadings(content),
         });
@@ -306,14 +310,17 @@ function parseAll() {
   results.metadata.hookCount = results.hooks.length;
   results.metadata.claudeMdCount = results.claudeMd.length;
 
-  // 聚类 — 按类别分组 skills
+  // 聚类 — 按类别分组 skills（多标签）
   results.metadata.skillsByCategory = {};
   for (const skill of results.skills) {
-    const cat = categorizeSkill(skill);
-    if (!results.metadata.skillsByCategory[cat]) {
-      results.metadata.skillsByCategory[cat] = 0;
+    const tags = categorizeSkill(skill);
+    skill.tags = tags; // attach tags to each skill
+    for (const tag of tags) {
+      if (!results.metadata.skillsByCategory[tag]) {
+        results.metadata.skillsByCategory[tag] = 0;
+      }
+      results.metadata.skillsByCategory[tag]++;
     }
-    results.metadata.skillsByCategory[cat]++;
   }
 
   // 写输出
@@ -445,23 +452,24 @@ function deduplicateByKey(arr, keyFn) {
 }
 
 function categorizeSkill(skill) {
-  const text = `${skill.name} ${skill.description}`.toLowerCase();
-  if (text.match(/test|tdd|jest|vitest|cypress/)) return 'testing';
-  if (text.match(/debug|troubleshoot|fix/)) return 'debugging';
-  if (text.match(/deploy|ci|cd|docker|k8s|kubernetes/)) return 'devops';
-  if (text.match(/security|auth|vuln|pentest|audit/)) return 'security';
-  if (text.match(/react|vue|angular|css|ui|frontend|tailwind|next/)) return 'frontend';
-  if (text.match(/api|rest|graphql|backend|server|database|sql/)) return 'backend';
-  if (text.match(/plan|architect|design|brainstorm/)) return 'planning';
-  if (text.match(/doc|readme|markdown|comment/)) return 'documentation';
-  if (text.match(/git|pr|review|commit|merge/)) return 'git-workflow';
-  if (text.match(/refactor|clean|lint|format/)) return 'code-quality';
-  if (text.match(/search|research|crawl|scrape/)) return 'research';
-  if (text.match(/agent|orchestrat|workflow|pipeline/)) return 'orchestration';
-  if (text.match(/memory|context|rag|embed/)) return 'knowledge-management';
-  if (text.match(/aws|azure|gcp|cloud|terraform/)) return 'cloud';
-  if (text.match(/python|rust|go|java|swift|kotlin/)) return 'language-specific';
-  return 'general';
+  const text = `${skill.name} ${skill.description} ${(skill.bodyPreview || '').slice(0, 200)}`.toLowerCase();
+  const tags = [];
+  if (text.match(/test|tdd|jest|vitest|cypress/)) tags.push('testing');
+  if (text.match(/debug|troubleshoot|fix/)) tags.push('debugging');
+  if (text.match(/deploy|ci|cd|docker|k8s|kubernetes/)) tags.push('devops');
+  if (text.match(/security|auth|vuln|pentest|audit/)) tags.push('security');
+  if (text.match(/react|vue|angular|css|ui|frontend|tailwind|next/)) tags.push('frontend');
+  if (text.match(/api|rest|graphql|backend|server|database|sql/)) tags.push('backend');
+  if (text.match(/plan|architect|design|brainstorm/)) tags.push('planning');
+  if (text.match(/doc|readme|markdown|comment/)) tags.push('documentation');
+  if (text.match(/git|pr|review|commit|merge/)) tags.push('git-workflow');
+  if (text.match(/refactor|clean|lint|format/)) tags.push('code-quality');
+  if (text.match(/search|research|crawl|scrape/)) tags.push('research');
+  if (text.match(/agent|orchestrat|workflow|pipeline/)) tags.push('orchestration');
+  if (text.match(/memory|context|rag|embed/)) tags.push('knowledge-management');
+  if (text.match(/aws|azure|gcp|cloud|terraform/)) tags.push('cloud');
+  if (text.match(/python|rust|go|java|swift|kotlin/)) tags.push('language-specific');
+  return tags.length > 0 ? tags : ['general'];
 }
 
 // ============================================================

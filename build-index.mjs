@@ -2,6 +2,8 @@
 /**
  * build-index.mjs — Build Orama BM25 search index from distillery output
  *
+ * v2: Full body indexing, multi-tags, CJK tokenizer, stars weight tuned
+ *
  * Usage: node build-index.mjs
  * Reads: output/{skills,rules,agents,claude-md,hooks}.json
  * Writes: output/search-index.json
@@ -18,14 +20,70 @@ const SCHEMA = {
   type: 'enum',       // skill | rule | agent | claude-md | hook
   name: 'string',
   description: 'string',
-  bodyPreview: 'string',
+  body: 'string',     // FULL body text (v2: no longer truncated)
   headings: 'string',
+  tags: 'string',     // multi-tag string, space-separated for BM25 matching
   source: 'string',
-  category: 'enum',
+  category: 'enum',   // source repo category (full-setup, skills-collection, etc.)
   stars: 'number',
   path: 'string',
   bodyLength: 'number',
 };
+
+/**
+ * Hybrid tokenizer: handles Latin (whitespace split + lowering) and
+ * CJK (Intl.Segmenter word-level segmentation) in a single pass.
+ */
+function createHybridTokenizer() {
+  // Intl.Segmenter is available in Node 16+
+  const segmenters = {
+    zh: new Intl.Segmenter('zh', { granularity: 'word' }),
+    ja: new Intl.Segmenter('ja', { granularity: 'word' }),
+    ko: new Intl.Segmenter('ko', { granularity: 'word' }),
+  };
+
+  // CJK Unicode ranges
+  const CJK_RE = /[\u2E80-\u9FFF\uF900-\uFAFF\u3040-\u309F\u30A0-\u30FF\uAC00-\uD7AF]/;
+
+  return {
+    language: 'multilingual',
+    normalizationCache: new Map(),
+    tokenize(raw) {
+      if (!raw || typeof raw !== 'string') return [];
+      const text = raw.toLowerCase();
+
+      // If no CJK characters, use fast Latin path
+      if (!CJK_RE.test(text)) {
+        return text
+          .split(/[\s\p{P}\p{S}]+/u)
+          .filter(t => t.length > 1);
+      }
+
+      // Mixed content: segment with Intl.Segmenter (Chinese as default)
+      const tokens = [];
+      try {
+        for (const seg of segmenters.zh.segment(text)) {
+          if (seg.isWordLike && seg.segment.trim().length > 0) {
+            tokens.push(seg.segment.trim());
+          }
+        }
+      } catch {
+        // Fallback: character-level bigrams for CJK + whitespace split for Latin
+        const parts = text.split(/[\s\p{P}\p{S}]+/u).filter(Boolean);
+        for (const part of parts) {
+          if (CJK_RE.test(part)) {
+            for (let i = 0; i < part.length - 1; i++) {
+              tokens.push(part.slice(i, i + 2));
+            }
+          } else if (part.length > 1) {
+            tokens.push(part);
+          }
+        }
+      }
+      return tokens.filter(t => t.length > 0);
+    },
+  };
+}
 
 function loadJSON(file) {
   return JSON.parse(readFileSync(join(OUTPUT_DIR, file), 'utf-8'));
@@ -37,7 +95,8 @@ function flattenHeadings(headings) {
 }
 
 async function main() {
-  const db = await create({ schema: SCHEMA });
+  const tokenizer = createHybridTokenizer();
+  const db = await create({ schema: SCHEMA, components: { tokenizer } });
   const counts = {};
 
   // --- Skills ---
@@ -47,8 +106,9 @@ async function main() {
       type: 'skill',
       name: s.name || '',
       description: s.description || '',
-      bodyPreview: s.bodyPreview || '',
+      body: s.body || s.bodyPreview || '',
       headings: flattenHeadings(s.headings),
+      tags: Array.isArray(s.tags) ? s.tags.join(' ') : (s.category || ''),
       source: s.source || '',
       category: s.category || '',
       stars: s.stars || 0,
@@ -65,8 +125,9 @@ async function main() {
       type: 'rule',
       name: r.name || '',
       description: '',
-      bodyPreview: r.bodyPreview || '',
+      body: r.body || r.bodyPreview || '',
       headings: flattenHeadings(r.headings),
+      tags: '',
       source: r.source || '',
       category: '',
       stars: r.stars || 0,
@@ -83,8 +144,9 @@ async function main() {
       type: 'agent',
       name: a.name || '',
       description: a.description || '',
-      bodyPreview: a.bodyPreview || '',
+      body: a.body || a.bodyPreview || '',
       headings: flattenHeadings(a.headings),
+      tags: '',
       source: a.source || '',
       category: '',
       stars: a.stars || 0,
@@ -97,14 +159,14 @@ async function main() {
   // --- CLAUDE.md ---
   const claudeMd = loadJSON('claude-md.json');
   for (const c of claudeMd) {
-    // Derive name from path (e.g. "docs/ja-JP/examples/CLAUDE.md" → "CLAUDE.md")
     const name = (c.path || '').split(/[/\\]/).pop() || 'CLAUDE.md';
     await insert(db, {
       type: 'claude-md',
       name,
       description: '',
-      bodyPreview: c.bodyPreview || '',
+      body: c.body || c.bodyPreview || '',
       headings: flattenHeadings(c.headings),
+      tags: '',
       source: c.source || '',
       category: '',
       stars: c.stars || 0,
@@ -121,8 +183,9 @@ async function main() {
       type: 'hook',
       name: `${h.event}${h.matcher ? ':' + h.matcher : ''}`,
       description: `${h.event} hook${h.matcher ? ' for ' + h.matcher : ''}`,
-      bodyPreview: h.command || '',
+      body: h.command || '',
       headings: '',
+      tags: '',
       source: h.source || '',
       category: h.event || '',
       stars: h.stars || 0,
@@ -140,7 +203,7 @@ async function main() {
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const sizeMB = (readFileSync(indexPath).length / 1024 / 1024).toFixed(2);
 
-  console.log('Index built successfully!');
+  console.log('Index built successfully! (v2: full-text + CJK + multi-tags)');
   for (const [type, count] of Object.entries(counts)) {
     console.log(`  ${type}: ${count}`);
   }
