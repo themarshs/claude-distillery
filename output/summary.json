@@ -1,0 +1,27 @@
+{
+  "totalRepos": 26,
+  "parsedAt": "2026-02-20T13:30:53.141Z",
+  "skillCount": 1350,
+  "ruleCount": 294,
+  "agentCount": 435,
+  "hookCount": 7,
+  "claudeMdCount": 51,
+  "skillsByCategory": {
+    "backend": 66,
+    "general": 543,
+    "testing": 70,
+    "language-specific": 57,
+    "security": 59,
+    "frontend": 90,
+    "documentation": 22,
+    "git-workflow": 124,
+    "orchestration": 45,
+    "devops": 55,
+    "debugging": 20,
+    "planning": 58,
+    "research": 14,
+    "cloud": 91,
+    "knowledge-management": 28,
+    "code-quality": 8
+  }
+}

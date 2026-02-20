@@ -1,0 +1,3211 @@
+[
+  {
+    "source": "affaan-m/everything-claude-code",
+    "stars": 48610,
+    "path": "CLAUDE.md",
+    "bodyLength": 2444,
+    "bodyPreview": "# CLAUDE.md\r\n\r\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\r\n\r\n## Project Overview\r\n\r\nThis is a **Claude Code plugin** - a collection of production-ready agents, skills, hooks, commands, rules, and MCP configurations. The project provides battle-tested workflows for software development using Claude Code.\r\n\r\n## Running Tests\r\n\r\n```bash\r\n# Run all tests\r\nnode tests/run-all.js\r\n\r\n# Run individual test files\r\nnode tests/lib/utils.test.js\r\nnode tests/lib/package-manager.test.js\r\nnode tests/hooks/hooks.test.js\r\n```\r\n\r\n## Architecture\r\n\r\nThe project is organized into several core components:\r\n\r\n- **agents/** - Specialized subagents for delegation (planner, code-reviewer, tdd-guide, etc.)\r\n- **skills/** - Workflow definitions and domain knowledge (coding standards, patterns, testing)\r\n- **commands/** - Slash commands invoked by users (/tdd, /plan, /e2e, etc.)\r\n- **hooks/** - Trigger-based automations (session persistence, pre/post-tool",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Project Overview"
+      },
+      {
+        "level": 2,
+        "text": "Running Tests"
+      },
+      {
+        "level": 1,
+        "text": "Run all tests"
+      },
+      {
+        "level": 1,
+        "text": "Run individual test files"
+      },
+      {
+        "level": 2,
+        "text": "Architecture"
+      },
+      {
+        "level": 2,
+        "text": "Key Commands"
+      },
+      {
+        "level": 2,
+        "text": "Development Notes"
+      },
+      {
+        "level": 2,
+        "text": "Contributing"
+      }
+    ]
+  },
+  {
+    "source": "affaan-m/everything-claude-code",
+    "stars": 48610,
+    "path": "docs\\ja-JP\\examples\\CLAUDE.md",
+    "bodyLength": 1574,
+    "bodyPreview": "# プロジェクトレベル CLAUDE.md の例\r\n\r\nこれはプロジェクトレベルの CLAUDE.md ファイルの例です。プロジェクトルートに配置してください。\r\n\r\n## プロジェクト概要\r\n\r\n[プロジェクトの簡単な説明 - 何をするか、技術スタック]\r\n\r\n## 重要なルール\r\n\r\n### 1. コード構成\r\n\r\n- 少数の大きなファイルよりも多数の小さなファイル\r\n- 高凝集、低結合\r\n- 通常200-400行、ファイルごとに最大800行\r\n- 型ではなく、機能/ドメインごとに整理\r\n\r\n### 2. コードスタイル\r\n\r\n- コード、コメント、ドキュメントに絵文字を使用しない\r\n- 常に不変性を保つ - オブジェクトや配列を変更しない\r\n- 本番コードに console.log を使用しない\r\n- try/catchで適切なエラーハンドリング\r\n- Zodなどで入力検証\r\n\r\n### 3. テスト\r\n\r\n- TDD: 最初にテストを書く\r\n- 最低80%のカバレッジ\r\n- ユーティリティのユニットテスト\r\n- APIの統合テスト\r\n- 重要なフローのE2Eテスト\r\n\r\n### 4. セキュリティ\r\n\r\n- ハードコードされた機密情報を使用しない\r\n- 機密データには環境変数を使用\r\n- すべてのユーザー入力を検証\r\n- パラメータ化クエリのみ使用\r\n- CSRF保護を有効化\r\n\r\n## ファイル構造\r\n\r\n```\r\nsrc/\r\n|-- app/              # Next.js app router\r\n|-- components/       # 再利用可能なUIコンポーネント\r\n|-- hooks/            # カスタムReactフック\r\n|-- lib/              # ユーティリティライブラリ\r\n|-- types/            # TypeScript定義\r\n```\r\n\r\n## 主要パターン\r\n\r\n### APIレスポンス形式\r\n\r\n```typescript\r\ninterface ApiResponse<T> {\r\n  success: boolean\r\n  data?: T\r\n  error?: string\r\n}\r\n```\r\n\r\n### エラーハンドリング\r\n\r\n```typescript\r",
+    "headings": [
+      {
+        "level": 1,
+        "text": "プロジェクトレベル CLAUDE.md の例"
+      },
+      {
+        "level": 2,
+        "text": "プロジェクト概要"
+      },
+      {
+        "level": 2,
+        "text": "重要なルール"
+      },
+      {
+        "level": 3,
+        "text": "1. コード構成"
+      },
+      {
+        "level": 3,
+        "text": "2. コードスタイル"
+      },
+      {
+        "level": 3,
+        "text": "3. テスト"
+      },
+      {
+        "level": 3,
+        "text": "4. セキュリティ"
+      },
+      {
+        "level": 2,
+        "text": "ファイル構造"
+      },
+      {
+        "level": 2,
+        "text": "主要パターン"
+      },
+      {
+        "level": 3,
+        "text": "APIレスポンス形式"
+      },
+      {
+        "level": 3,
+        "text": "エラーハンドリング"
+      },
+      {
+        "level": 2,
+        "text": "環境変数"
+      },
+      {
+        "level": 1,
+        "text": "必須"
+      },
+      {
+        "level": 1,
+        "text": "オプション"
+      },
+      {
+        "level": 2,
+        "text": "利用可能なコマンド"
+      },
+      {
+        "level": 2,
+        "text": "Gitワークフロー"
+      }
+    ]
+  },
+  {
+    "source": "affaan-m/everything-claude-code",
+    "stars": 48610,
+    "path": "docs\\zh-CN\\examples\\CLAUDE.md",
+    "bodyLength": 1435,
+    "bodyPreview": "# 示例项目 CLAUDE.md\r\n\r\n这是一个示例项目级别的 CLAUDE.md 文件。请将其放置在您的项目根目录下。\r\n\r\n## 项目概述\r\n\r\n\\[项目简要描述 - 功能、技术栈]\r\n\r\n## 关键规则\r\n\r\n### 1. 代码组织\r\n\r\n* 多个小文件优于少量大文件\r\n* 高内聚，低耦合\r\n* 每个文件典型 200-400 行，最多 800 行\r\n* 按功能/领域组织，而非按类型\r\n\r\n### 2. 代码风格\r\n\r\n* 代码、注释或文档中不使用表情符号\r\n* 始终使用不可变性 - 永不改变对象或数组\r\n* 生产代码中不使用 console.log\r\n* 使用 try/catch 进行适当的错误处理\r\n* 使用 Zod 或类似工具进行输入验证\r\n\r\n### 3. 测试\r\n\r\n* TDD：先写测试\r\n* 最低 80% 覆盖率\r\n* 工具函数进行单元测试\r\n* API 进行集成测试\r\n* 关键流程进行端到端测试\r\n\r\n### 4. 安全\r\n\r\n* 不硬编码密钥\r\n* 敏感数据使用环境变量\r\n* 验证所有用户输入\r\n* 仅使用参数化查询\r\n* 启用 CSRF 保护\r\n\r\n## 文件结构\r\n\r\n```\r\nsrc/\r\n|-- app/              # Next.js app router\r\n|-- components/       # Reusable UI components\r\n|-- hooks/            # Custom React hooks\r\n|-- lib/              # Utility libraries\r\n|-- types/            # TypeScript definitions\r\n```\r\n\r\n## 关键模式\r\n\r\n### API 响应格式\r\n\r\n```typescript\r\ninterface ApiResponse<T> {\r\n  success: boolean\r\n  data?: T\r\n  error?: string\r\n}\r\n```\r\n\r\n### 错误处理\r\n\r\n```typescript\r\ntry {\r\n  const result = await operation()\r\n  return { success: true, data: result }\r\n} catch (",
+    "headings": [
+      {
+        "level": 1,
+        "text": "示例项目 CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "项目概述"
+      },
+      {
+        "level": 2,
+        "text": "关键规则"
+      },
+      {
+        "level": 3,
+        "text": "1. 代码组织"
+      },
+      {
+        "level": 3,
+        "text": "2. 代码风格"
+      },
+      {
+        "level": 3,
+        "text": "3. 测试"
+      },
+      {
+        "level": 3,
+        "text": "4. 安全"
+      },
+      {
+        "level": 2,
+        "text": "文件结构"
+      },
+      {
+        "level": 2,
+        "text": "关键模式"
+      },
+      {
+        "level": 3,
+        "text": "API 响应格式"
+      },
+      {
+        "level": 3,
+        "text": "错误处理"
+      },
+      {
+        "level": 2,
+        "text": "环境变量"
+      },
+      {
+        "level": 1,
+        "text": "Required"
+      },
+      {
+        "level": 1,
+        "text": "Optional"
+      },
+      {
+        "level": 2,
+        "text": "可用命令"
+      },
+      {
+        "level": 2,
+        "text": "Git 工作流"
+      }
+    ]
+  },
+  {
+    "source": "affaan-m/everything-claude-code",
+    "stars": 48610,
+    "path": "examples\\CLAUDE.md",
+    "bodyLength": 2142,
+    "bodyPreview": "# Example Project CLAUDE.md\r\n\r\nThis is an example project-level CLAUDE.md file. Place this in your project root.\r\n\r\n## Project Overview\r\n\r\n[Brief description of your project - what it does, tech stack]\r\n\r\n## Critical Rules\r\n\r\n### 1. Code Organization\r\n\r\n- Many small files over few large files\r\n- High cohesion, low coupling\r\n- 200-400 lines typical, 800 max per file\r\n- Organize by feature/domain, not by type\r\n\r\n### 2. Code Style\r\n\r\n- No emojis in code, comments, or documentation\r\n- Immutability always - never mutate objects or arrays\r\n- No console.log in production code\r\n- Proper error handling with try/catch\r\n- Input validation with Zod or similar\r\n\r\n### 3. Testing\r\n\r\n- TDD: Write tests first\r\n- 80% minimum coverage\r\n- Unit tests for utilities\r\n- Integration tests for APIs\r\n- E2E tests for critical flows\r\n\r\n### 4. Security\r\n\r\n- No hardcoded secrets\r\n- Environment variables for sensitive data\r\n- Validate all user inputs\r\n- Parameterized queries only\r\n- CSRF protection enabled\r\n\r\n## File",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Example Project CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Project Overview"
+      },
+      {
+        "level": 2,
+        "text": "Critical Rules"
+      },
+      {
+        "level": 3,
+        "text": "1. Code Organization"
+      },
+      {
+        "level": 3,
+        "text": "2. Code Style"
+      },
+      {
+        "level": 3,
+        "text": "3. Testing"
+      },
+      {
+        "level": 3,
+        "text": "4. Security"
+      },
+      {
+        "level": 2,
+        "text": "File Structure"
+      },
+      {
+        "level": 2,
+        "text": "Key Patterns"
+      },
+      {
+        "level": 3,
+        "text": "API Response Format"
+      },
+      {
+        "level": 3,
+        "text": "Error Handling"
+      },
+      {
+        "level": 2,
+        "text": "Environment Variables"
+      },
+      {
+        "level": 1,
+        "text": "Required"
+      },
+      {
+        "level": 1,
+        "text": "Optional"
+      },
+      {
+        "level": 2,
+        "text": "Available Commands"
+      },
+      {
+        "level": 2,
+        "text": "Git Workflow"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\AI-IntelliJ-Plugin\\CLAUDE.md",
+    "bodyLength": 1617,
+    "bodyPreview": "# AI Integration Plugin Development Guide\r\n\r\n## Build Commands\r\n- `./gradlew build` - Build the entire project\r\n- `./gradlew test` - Run all tests\r\n- `./gradlew test --tests \"com.didalgo.intellij.chatgpt.chat.metadata.UsageAggregatorTest\"` - Run a specific test class\r\n- `./gradlew test --tests \"*.StandardLanguageTest.testDetection\"` - Run a specific test method\r\n- `./gradlew runIde` - Run the plugin in a development IDE instance\r\n- `./gradlew runPluginVerifier` - Verify plugin compatibility with different IDE versions\r\n- `./gradlew koverReport` - Generate code coverage report\r\n\r\n## Code Style Guidelines\r\n- **Package Structure**: Use `com.didalgo.intellij.chatgpt` as base package\r\n- **Imports**: Organize imports alphabetically; no wildcards; static imports last\r\n- **Naming**: CamelCase for classes; camelCase for methods/variables; UPPER_SNAKE_CASE for constants\r\n- **Types**: Use annotations (`@NotNull`, `@Nullable`) consistently; prefer interface types in declarations\r\n- **Error Handlin",
+    "headings": [
+      {
+        "level": 1,
+        "text": "AI Integration Plugin Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Coding Patterns"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\AVS-Vibe-Developer-Guide\\CLAUDE.md",
+    "bodyLength": 1141,
+    "bodyPreview": "# CLAUDE.md\r\n\r\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\r\n\r\n## Repository Structure\r\n- This is a prompt library for EigenLayer AVS (Actively Validated Services) development\r\n- Contains prompt templates for idea refinement, design generation, and prototype implementation\r\n- Test folder contains example AVS ideas and implementations\r\n\r\n## Commands\r\n- No build/lint/test commands available as this is primarily a documentation repository\r\n- To validate prompts: test them manually against benchmark examples\r\n\r\n## Code Style Guidelines\r\n- Markdown files should be well-structured with clear headings\r\n- Use consistent terminology related to EigenLayer concepts\r\n- Follow AVS development progression: idea → design → implementation\r\n- Keep prompts focused on one Operator Set at a time\r\n- Include sections for: project purpose, operator work, validation logic, and rewards\r\n\r\n## Naming Conventions\r\n- Files should use kebab-case for naming\r\n",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Repository Structure"
+      },
+      {
+        "level": 2,
+        "text": "Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Naming Conventions"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\AWS-MCP-Server\\CLAUDE.md",
+    "bodyLength": 4973,
+    "bodyPreview": "# AWS MCP Server Development Guide\r\n\r\n## Build & Test Commands\r\n\r\n### Using uv (recommended)\r\n- Install dependencies: `uv pip install --system -e .`\r\n- Install dev dependencies: `uv pip install --system -e \".[dev]\"`\r\n- Update lock file: `uv pip compile --system pyproject.toml -o uv.lock`\r\n- Install from lock file: `uv pip sync --system uv.lock`\r\n\r\n### Using pip (alternative)\r\n- Install dependencies: `pip install -e .`\r\n- Install dev dependencies: `pip install -e \".[dev]\"`\r\n\r\n### Running the server\r\n- Run server: `python -m aws_mcp_server`\r\n- Run server with SSE transport: `AWS_MCP_TRANSPORT=sse python -m aws_mcp_server`\r\n- Run with MCP CLI: `mcp run src/aws_mcp_server/server.py`\r\n\r\n### Testing and linting\r\n- Run tests: `pytest`\r\n- Run single test: `pytest tests/path/to/test_file.py::test_function_name -v`\r\n- Run tests with coverage: `python -m pytest --cov=src/aws_mcp_server tests/`\r\n- Run linter: `ruff check src/ tests/`\r\n- Format code: `ruff format src/ tests/`\r\n\r\n## Technical Stack\r",
+    "headings": [
+      {
+        "level": 1,
+        "text": "AWS MCP Server Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build & Test Commands"
+      },
+      {
+        "level": 3,
+        "text": "Using uv (recommended)"
+      },
+      {
+        "level": 3,
+        "text": "Using pip (alternative)"
+      },
+      {
+        "level": 3,
+        "text": "Running the server"
+      },
+      {
+        "level": 3,
+        "text": "Testing and linting"
+      },
+      {
+        "level": 2,
+        "text": "Technical Stack"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Python Best Practices"
+      },
+      {
+        "level": 2,
+        "text": "Development Patterns & Best Practices"
+      },
+      {
+        "level": 2,
+        "text": "Development Workflow"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Basic-Memory\\CLAUDE.md",
+    "bodyLength": 11418,
+    "bodyPreview": "# CLAUDE.md - Basic Memory Project Guide\r\n\r\n## Project Overview\r\n\r\nBasic Memory is a local-first knowledge management system built on the Model Context Protocol (MCP). It enables\r\nbidirectional communication between LLMs (like Claude) and markdown files, creating a personal knowledge graph that can\r\nbe traversed using links between documents.\r\n\r\n## CODEBASE DEVELOPMENT\r\n\r\n### Project information\r\n\r\nSee the [README.md](README.md) file for a project overview.\r\n\r\n### Build and Test Commands\r\n\r\n- Install: `make install` or `pip install -e \".[dev]\"`\r\n- Run tests: `uv run pytest -p pytest_mock -v` or `make test`\r\n- Single test: `pytest tests/path/to/test_file.py::test_function_name`\r\n- Lint: `make lint` or `ruff check . --fix`\r\n- Type check: `make type-check` or `uv run pyright`\r\n- Format: `make format` or `uv run ruff format .`\r\n- Run all code checks: `make check` (runs lint, format, type-check, test)\r\n- Create db migration: `make migration m=\"Your migration message\"`\r\n- Run development MCP",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md - Basic Memory Project Guide"
+      },
+      {
+        "level": 2,
+        "text": "Project Overview"
+      },
+      {
+        "level": 2,
+        "text": "CODEBASE DEVELOPMENT"
+      },
+      {
+        "level": 3,
+        "text": "Project information"
+      },
+      {
+        "level": 3,
+        "text": "Build and Test Commands"
+      },
+      {
+        "level": 3,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 3,
+        "text": "Codebase Architecture"
+      },
+      {
+        "level": 3,
+        "text": "Development Notes"
+      },
+      {
+        "level": 3,
+        "text": "Async Client Pattern (Important!)"
+      },
+      {
+        "level": 1,
+        "text": "Set custom factory before importing tools"
+      },
+      {
+        "level": 2,
+        "text": "BASIC MEMORY PRODUCT USAGE"
+      },
+      {
+        "level": 3,
+        "text": "Knowledge Structure"
+      },
+      {
+        "level": 3,
+        "text": "Basic Memory Commands"
+      },
+      {
+        "level": 3,
+        "text": "MCP Capabilities"
+      },
+      {
+        "level": 3,
+        "text": "Cloud Features (v0.15.0+)"
+      },
+      {
+        "level": 2,
+        "text": "AI-Human Collaborative Development"
+      },
+      {
+        "level": 2,
+        "text": "GitHub Integration"
+      },
+      {
+        "level": 3,
+        "text": "GitHub MCP Tools"
+      },
+      {
+        "level": 3,
+        "text": "Collaborative Development Process"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\claude-code-mcp-enhanced\\CLAUDE.md",
+    "bodyLength": 10873,
+    "bodyPreview": "# GLOBAL CODING STANDARDS\r\n\r\n> Reference guide for all project development. For detailed task planning, see [TASK_PLAN_GUIDE.md](./docs/memory_bank/guides/TASK_PLAN_GUIDE.md)\r\n\r\n## 🔴 AGENT INSTRUCTIONS\r\n\r\n**IMPORTANT**: As an agent, you MUST read and follow ALL guidelines in this document BEFORE executing any task in a task list. DO NOT skip or ignore any part of these standards. These standards supersede any conflicting instructions you may have received previously.\r\n\r\n## Project Structure\r\n```\r\nproject_name/\r\n├── docs/\r\n│   ├── CHANGELOG.md\r\n│   ├── memory_bank/\r\n│   └── tasks/\r\n├── examples/\r\n├── pyproject.toml\r\n├── README.md\r\n├── src/\r\n│   └── project_name/\r\n├── tests/\r\n│   ├── fixtures/\r\n│   └── project_name/\r\n└── uv.lock\r\n```\r\n\r\n- **Package Management**: Always use uv with pyproject.toml, never pip\r\n- **Mirror Structure**: examples/, tests/ mirror the project structure in src/\r\n- **Documentation**: Keep comprehensive docs in docs/ directory\r\n\r\n## Module Requirements\r\n- **Size**:",
+    "headings": [
+      {
+        "level": 1,
+        "text": "GLOBAL CODING STANDARDS"
+      },
+      {
+        "level": 2,
+        "text": "🔴 AGENT INSTRUCTIONS"
+      },
+      {
+        "level": 2,
+        "text": "Project Structure"
+      },
+      {
+        "level": 2,
+        "text": "Module Requirements"
+      },
+      {
+        "level": 2,
+        "text": "Architecture Principles"
+      },
+      {
+        "level": 2,
+        "text": "Validation & Testing"
+      },
+      {
+        "level": 2,
+        "text": "Standard Components"
+      },
+      {
+        "level": 2,
+        "text": "Package Selection"
+      },
+      {
+        "level": 2,
+        "text": "Development Priority"
+      },
+      {
+        "level": 2,
+        "text": "Execution Standards"
+      },
+      {
+        "level": 2,
+        "text": "Task Planning"
+      },
+      {
+        "level": 2,
+        "text": "🔴 VALIDATION OUTPUT REQUIREMENTS"
+      },
+      {
+        "level": 2,
+        "text": "🔴 COMPLIANCE CHECK"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Comm\\CLAUDE.md",
+    "bodyLength": 1360,
+    "bodyPreview": "# Comm Project Development Guide\r\n\r\n## Build & Test Commands\r\n\r\n- Run tests: `yarn workspace [lib|web|keyserver|native] test`\r\n- Test all packages: `yarn jest:all`\r\n- Run lint: `yarn eslint:all`\r\n- Fix lint issues: `yarn eslint:fix`\r\n- Check Flow types: `yarn flow:all` or `yarn workspace [workspace] flow`\r\n- Run dev server: `yarn workspace [workspace] dev`\r\n- Clean install: `yarn cleaninstall`\r\n\r\n## Code Style\r\n\r\n### Types\r\n\r\n- Use Flow for static typing with strict mode enabled\r\n- Always include `// @flow` annotation at the top of JS files\r\n- Export types with explicit naming: `export type MyType = {...}`\r\n\r\n### Formatting\r\n\r\n- Prettier with 80-char line limit\r\n- Single quotes, trailing commas\r\n- Arrow function parentheses avoided when possible\r\n- React component files named \\*.react.js\r\n\r\n### Naming\r\n\r\n- kebab-case for filenames (enforced by unicorn/filename-case)\r\n- Descriptive variable names\r\n\r\n### Imports\r\n\r\n- Group imports with newlines between builtin/external and internal\r\n- Al",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Comm Project Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build & Test Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Style"
+      },
+      {
+        "level": 3,
+        "text": "Types"
+      },
+      {
+        "level": 3,
+        "text": "Formatting"
+      },
+      {
+        "level": 3,
+        "text": "Naming"
+      },
+      {
+        "level": 3,
+        "text": "Imports"
+      },
+      {
+        "level": 3,
+        "text": "React"
+      },
+      {
+        "level": 3,
+        "text": "Error Handling"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Course-Builder\\CLAUDE.md",
+    "bodyLength": 9748,
+    "bodyPreview": "# Course Builder Development Guide\r\n\r\n## Project Overview\r\n\r\nCourse Builder is a real-time multiplayer CMS (Content Management System) designed specifically for building and deploying developer education products. This monorepo contains multiple applications and shared packages that work together to provide a comprehensive platform for creating, managing, and delivering educational content.\r\n\r\n### Main Features\r\n- Content management for courses, modules, and lessons\r\n- Video processing pipeline with transcription\r\n- AI-assisted content creation and enhancement\r\n- Real-time collaboration for content creators\r\n- Authentication and authorization\r\n- Payment processing and subscription management\r\n- Progress tracking for students\r\n\r\n### Key Technologies\r\n- **Framework**: Next.js (App Router)\r\n- **Language**: TypeScript\r\n- **Monorepo**: Turborepo with PNPM workspaces\r\n- **Database**: Drizzle ORM with MySQL/PlanetScale\r\n- **Authentication**: NextAuth.js\r\n- **Styling**: Tailwind CSS\r\n- **API**",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Course Builder Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Project Overview"
+      },
+      {
+        "level": 3,
+        "text": "Main Features"
+      },
+      {
+        "level": 3,
+        "text": "Key Technologies"
+      },
+      {
+        "level": 2,
+        "text": "Repository Structure"
+      },
+      {
+        "level": 3,
+        "text": "Apps (`/apps`)"
+      },
+      {
+        "level": 3,
+        "text": "Packages (`/packages`)"
+      },
+      {
+        "level": 3,
+        "text": "Other Directories"
+      },
+      {
+        "level": 2,
+        "text": "Command Reference"
+      },
+      {
+        "level": 3,
+        "text": "Build Commands"
+      },
+      {
+        "level": 3,
+        "text": "Testing"
+      },
+      {
+        "level": 3,
+        "text": "Linting and Formatting"
+      },
+      {
+        "level": 2,
+        "text": "Code Generation and Scaffolding"
+      },
+      {
+        "level": 3,
+        "text": "Creating New Utility Packages"
+      },
+      {
+        "level": 1,
+        "text": "Create a new utility package using the template"
+      },
+      {
+        "level": 1,
+        "text": "Example:"
+      },
+      {
+        "level": 1,
+        "text": "With named parameters:"
+      },
+      {
+        "level": 3,
+        "text": "Working with Utility Packages"
+      },
+      {
+        "level": 4,
+        "text": "Adding Dependencies"
+      },
+      {
+        "level": 4,
+        "text": "Framework Compatibility"
+      },
+      {
+        "level": 2,
+        "text": "Code Style"
+      },
+      {
+        "level": 3,
+        "text": "Conventional Commits"
+      },
+      {
+        "level": 2,
+        "text": "Common Patterns"
+      },
+      {
+        "level": 3,
+        "text": "Dependency Management"
+      },
+      {
+        "level": 1,
+        "text": "Fix dependency version mismatches and sort package.json files"
+      },
+      {
+        "level": 3,
+        "text": "Re-export Pattern for Backward Compatibility"
+      },
+      {
+        "level": 4,
+        "text": "Important: Avoid Object.defineProperty for Re-exports"
+      },
+      {
+        "level": 3,
+        "text": "TSDoc Comments for Utilities"
+      },
+      {
+        "level": 3,
+        "text": "App Directory Structure Pattern"
+      },
+      {
+        "level": 3,
+        "text": "Database Schema"
+      },
+      {
+        "level": 3,
+        "text": "Auth Pattern"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Cursor-Tools\\CLAUDE.md",
+    "bodyLength": 19657,
+    "bodyPreview": "This is the vibe-tools repo. Here we build a cli tool that AI agents can use to execute commands and work with other AI agents.\r\n\r\nThis repo uses pnpm as the package manager and script runner.\r\n\r\nuse pnpm dev <command> to run dev commands.\r\n\r\nWe add AI \"teammates\" as commands that can be asked questions.\r\nWe add \"skills\" as commands that can be used to execute tasks.\r\n\r\nEverything is implemented as a cli command that must return a result (cannot be a long running process).\r\n\r\nThe released commands are documented below. You can use the released commands as tools when we are building vibe-tools, in fact you should use them as often and enthusastically as possible (how cool is that!)\r\n\r\nDon't ask me for permission to do stuff - if you have questions work with Gemini and Perplexity to decide what to do: they're your teammates. You're a team of superhuman expert AIs, believe in yourselves! Don't corners or get lazy, do your work thoroughly and completely and you don't need to ask permission",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Instructions"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\DroidconKotlin\\CLAUDE.md",
+    "bodyLength": 1632,
+    "bodyPreview": "# DroidconKotlin Development Guide\r\n\r\n## Build Commands\r\n- Build: `./gradlew build`\r\n- Clean build: `./gradlew clean build`\r\n- Check (includes lint): `./gradlew check`\r\n- Android lint: `./gradlew lint`\r\n- Run tests: `./gradlew test`\r\n- ktlint check: `./gradlew ktlintCheck`\r\n- ktlint format: `./gradlew ktlintFormat`\r\n- Build ios: `cd /Users/kevingalligan/devel/DroidconKotlin/ios/Droidcon && xcodebuild -scheme Droidcon -sdk iphonesimulator`\r\n\r\n## Modules\r\n\r\n- android: The Android app\r\n- ios: The iOS app\r\n- shared: Shared logic code\r\n- shared-ui: UI implemented with Compose Multiplatform and used by both Android and iOS\r\n\r\n## Libraries\r\n\r\n- Hyperdrive: KMP-focused architecture library. It is open source but rarely used by other apps. See docs/HyperDrivev1.md\r\n\r\n## Code Style\r\n- Kotlin Multiplatform project (Android/iOS)\r\n- Use ktlint for formatting (version 1.4.0)\r\n- Follow dependency injection pattern with Koin\r\n- Repository pattern for data access\r\n- Compose UI for shared UI components\r",
+    "headings": [
+      {
+        "level": 1,
+        "text": "DroidconKotlin Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build Commands"
+      },
+      {
+        "level": 2,
+        "text": "Modules"
+      },
+      {
+        "level": 2,
+        "text": "Libraries"
+      },
+      {
+        "level": 2,
+        "text": "Code Style"
+      },
+      {
+        "level": 2,
+        "text": "Claude Document Formats and Instructions"
+      },
+      {
+        "level": 2,
+        "text": "Architecture Notes"
+      },
+      {
+        "level": 2,
+        "text": "Current Task"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\EDSL\\CLAUDE.md",
+    "bodyLength": 1267,
+    "bodyPreview": "# EDSL Codebase Reference\r\n\r\n## Build & Test Commands\r\n- Install: `make install`\r\n- Run all tests: `make test`\r\n- Run single test: `pytest -xv tests/path/to/test.py`\r\n- Run with coverage: `make test-coverage`\r\n- Run integration tests: `make test-integration`\r\n- Type checking: `make lint` (runs mypy)\r\n- Format code: `make format` (runs black-jupyter)\r\n- Generate docs: `make docs`\r\n- View docs: `make docs-view`\r\n\r\n## Code Style Guidelines\r\n- **Formatting**: Use Black for consistent code formatting\r\n- **Imports**: Group by stdlib, third-party, internal modules\r\n- **Type hints**: Required throughout, verified by mypy\r\n- **Naming**: \r\n  - Classes: PascalCase\r\n  - Methods/functions/variables: snake_case\r\n  - Constants: UPPER_SNAKE_CASE\r\n  - Private items: _prefixed_with_underscore\r\n- **Error handling**: Use custom exception hierarchy with BaseException parent\r\n- **Documentation**: Docstrings for all public functions/classes\r\n- **Testing**: Every feature needs associated tests\r\n\r\n## Permissio",
+    "headings": [
+      {
+        "level": 1,
+        "text": "EDSL Codebase Reference"
+      },
+      {
+        "level": 2,
+        "text": "Build & Test Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Permissions Guidelines"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Giselle\\CLAUDE.md",
+    "bodyLength": 2654,
+    "bodyPreview": "# Development Philosophy\r\n\r\n## Core Principle: **Less is more**\r\nKeep every implementation as small and obvious as possible.\r\n\r\n## Guidelines\r\n- **Simplicity first** – Prefer the simplest data structures and APIs that work\r\n- **Avoid needless abstractions** – Refactor only when duplication hurts\r\n- **Remove dead code early** – `pnpm tidy` scans for unused files/deps and lets you delete them in one command\r\n- **Minimize dependencies** – Before adding a dependency, ask \"Can we do this with what we already have?\"\r\n- **Consistency wins** – Follow existing naming and file-layout patterns; if you must diverge, document why\r\n- **Explicit over implicit** – Favor clear, descriptive names and type annotations over clever tricks\r\n- **Fail fast** – Validate inputs, throw early, and surface actionable errors\r\n- **Let the code speak** – If you need a multi-paragraph comment, refactor until intent is obvious\r\n\r\n# REQUIRED COMMANDS AFTER CODE CHANGES\r\n**IMMEDIATE ACTION REQUIRED: After using `edit_fil",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Development Philosophy"
+      },
+      {
+        "level": 2,
+        "text": "Core Principle: **Less is more**"
+      },
+      {
+        "level": 2,
+        "text": "Guidelines"
+      },
+      {
+        "level": 1,
+        "text": "REQUIRED COMMANDS AFTER CODE CHANGES"
+      },
+      {
+        "level": 1,
+        "text": "Pull Request Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "When to Create a Pull Request"
+      },
+      {
+        "level": 2,
+        "text": "What Constitutes a \"Meaningful Unit\""
+      },
+      {
+        "level": 2,
+        "text": "Size Guidelines"
+      },
+      {
+        "level": 1,
+        "text": "Bash commands"
+      },
+      {
+        "level": 1,
+        "text": "Language Support"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Guitar\\CLAUDE.md",
+    "bodyLength": 1108,
+    "bodyPreview": "# Guitar Development Guide\r\n\r\n## Build Commands\r\n- Setup dependencies: `sudo apt install build-essential ruby qmake6 libqt6core6 libqt6gui6 libqt6svg6-dev libqt6core5compat6-dev zlib1g-dev libgl1-mesa-dev libssl-dev`\r\n- Prepare environment: `ruby prepare.rb`\r\n- Build project: `mkdir build && cd build && qmake6 ../Guitar.pro && make -j8`\r\n- Release build: `qmake \"CONFIG+=release\" ../Guitar.pro && make`\r\n- Debug build: `qmake \"CONFIG+=debug\" ../Guitar.pro && make`\r\n\r\n## Code Style Guidelines\r\n- C++17 standard with Qt 6 framework\r\n- Classes use PascalCase naming (MainWindow, GitCommandRunner)\r\n- Methods use camelCase naming (openRepository, setCurrentBranch)\r\n- Private member variables use _ suffix or m pointer (data_, m)\r\n- Constants and enums use UPPER_CASE or PascalCase\r\n- Include order: class header, UI header, project headers, Qt headers, standard headers\r\n- Error handling: prefer return values for operations that can fail\r\n- Whitespace: tabs for indentation, spaces for alignment\r\n- ",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Guitar Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\JSBeeb\\CLAUDE.md",
+    "bodyLength": 5189,
+    "bodyPreview": "# CLAUDE.md\r\n\r\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\r\n\r\n## Build and Test Commands\r\n\r\n- `npm start` - Start development server (IMPORTANT: Never run this command directly; ask the user to start the server\r\n  as needed)\r\n- `npm run build` - Build production version\r\n- `npm run lint` - Run ESLint\r\n- `npm run lint-fix` - Run ESLint with auto-fix\r\n- `npm run format` - Run Prettier\r\n- `npm run test` - Run all tests\r\n- `npm run test:unit` - Run unit tests\r\n- `npm run test:integration` - Run integration tests\r\n- `npm run test:cpu` - Run CPU compatibility tests\r\n- `npm run ci-checks` - Run linting checks for CI\r\n- `vitest run tests/unit/test-gzip.js` - Run a single test file\r\n\r\n### Code Coverage\r\n\r\n- `npm run coverage:unit` - Run unit tests with coverage\r\n- `npm run coverage:all-tests` - Run all tests with coverage\r\n- Coverage reports are generated in the `coverage` directory\r\n- HTML report includes line-by-line coverage visualiz",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Build and Test Commands"
+      },
+      {
+        "level": 3,
+        "text": "Code Coverage"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Test Organization"
+      },
+      {
+        "level": 2,
+        "text": "Project-Specific Knowledge"
+      },
+      {
+        "level": 3,
+        "text": "Code Architecture"
+      },
+      {
+        "level": 3,
+        "text": "Git Workflow"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Lamoom-Python\\CLAUDE.md",
+    "bodyLength": 1244,
+    "bodyPreview": "# Lamoom Python Project Guide\r\n\r\n## Build/Test/Lint Commands\r\n- Install deps: `poetry install`\r\n- Run all tests: `poetry run pytest --cache-clear -vv tests`\r\n- Run specific test: `poetry run pytest tests/path/to/test_file.py::test_function_name -v`\r\n- Run with coverage: `make test`\r\n- Format code: `make format` (runs black, isort, flake8, mypy)\r\n- Individual formatting:\r\n  - Black: `make make-black`\r\n  - isort: `make make-isort`\r\n  - Flake8: `make flake8`\r\n  - Autopep8: `make autopep8`\r\n\r\n## Code Style Guidelines\r\n- Python 3.9+ compatible code\r\n- Type hints required for all functions and methods\r\n- Classes: PascalCase with descriptive names\r\n- Functions/Variables: snake_case\r\n- Constants: UPPERCASE_WITH_UNDERSCORES\r\n- Imports organization with isort:\r\n  1. Standard library imports\r\n  2. Third-party imports\r\n  3. Local application imports\r\n- Error handling: Use specific exception types\r\n- Logging: Use the logging module with appropriate levels\r\n- Use dataclasses for structured data when",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Lamoom Python Project Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build/Test/Lint Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Project Conventions"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\LangGraphJS\\CLAUDE.md",
+    "bodyLength": 1903,
+    "bodyPreview": "# LangGraphJS Development Guide\r\n\r\n## Build & Test Commands\r\n- Build: `yarn build`\r\n- Lint: `yarn lint` (fix with `yarn lint:fix`)\r\n- Format: `yarn format` (check with `yarn format:check`)\r\n- Test: `yarn test` (single test: `yarn test:single /path/to/yourtest.test.ts`)\r\n- Integration tests: `yarn test:int` (start deps: `yarn test:int:deps`, stop: `yarn test:int:deps:down`)\r\n\r\n## Code Style Guidelines\r\n- **TypeScript**: Target ES2021, NodeNext modules, strict typing enabled\r\n- **Formatting**: 2-space indentation, 80 char width, double quotes, semicolons required\r\n- **Naming**: camelCase (variables/functions), CamelCase (classes), UPPER_CASE (constants)\r\n- **Files**: lowercase .ts, tests use .test.ts or .int.test.ts for integration\r\n- **Error Handling**: Custom error classes that extend BaseLangGraphError\r\n- **Imports**: ES modules with file extensions, order: external deps → internal modules → types\r\n- **Project Structure**: Monorepo with yarn workspaces, libs/ for packages, examples/ f",
+    "headings": [
+      {
+        "level": 1,
+        "text": "LangGraphJS Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build & Test Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Library Architecture"
+      },
+      {
+        "level": 3,
+        "text": "System Layers"
+      },
+      {
+        "level": 3,
+        "text": "Key Dependencies"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Network-Chronicles\\CLAUDE.md",
+    "bodyLength": 6183,
+    "bodyPreview": "# Network Chronicles Development Notes\r\n\r\n## Common Commands\r\n- `chmod +x <script_name>` - Make a script executable\r\n- `./bin/service-discovery.sh $(whoami)` - Run service discovery manually \r\n- `./nc-discover-services.sh` - Run service discovery wrapper script\r\n\r\n## Agentic LLM Integration Implementation Plan\r\n\r\n### Goals\r\n- Create an Agentic LLM to act as \"The Architect\" character\r\n- Add dynamic, personalized interactions with the character\r\n- Ensure interactions are contextually aware of player's progress and discoveries\r\n- Maintain narrative consistency while allowing for dynamic conversations\r\n\r\n### Implementation Steps\r\n1. Create a LLM-powered Architect Agent\r\n   - Design a system to communicate with an LLM API (e.g., Claude, GPT)\r\n   - Implement appropriate context management\r\n   - Define character parameters and constraints\r\n   - Create conversation history tracking\r\n\r\n2. Build context gathering system\r\n   - Collect player's progress data (discoveries, quests, journal entries)\r",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Network Chronicles Development Notes"
+      },
+      {
+        "level": 2,
+        "text": "Common Commands"
+      },
+      {
+        "level": 2,
+        "text": "Agentic LLM Integration Implementation Plan"
+      },
+      {
+        "level": 3,
+        "text": "Goals"
+      },
+      {
+        "level": 3,
+        "text": "Implementation Steps"
+      },
+      {
+        "level": 3,
+        "text": "Technical Implementation"
+      },
+      {
+        "level": 4,
+        "text": "1. Architect Agent System (`bin/architect-agent.sh`)"
+      },
+      {
+        "level": 4,
+        "text": "2. Context Manager (`bin/utils/context-manager.sh`)"
+      },
+      {
+        "level": 4,
+        "text": "3. Terminal Chat Interface (`bin/architect-terminal.sh`)"
+      },
+      {
+        "level": 4,
+        "text": "4. Prompt Template System"
+      },
+      {
+        "level": 3,
+        "text": "Character Guidelines for The Architect"
+      },
+      {
+        "level": 3,
+        "text": "Technical Requirements"
+      },
+      {
+        "level": 2,
+        "text": "Enhanced Service Discovery Implementation"
+      },
+      {
+        "level": 3,
+        "text": "Implementation Summary"
+      },
+      {
+        "level": 3,
+        "text": "Usage"
+      },
+      {
+        "level": 3,
+        "text": "Technical Details"
+      },
+      {
+        "level": 3,
+        "text": "Future Enhancements"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Note-Companion\\CLAUDE.md",
+    "bodyLength": 3610,
+    "bodyPreview": "# File Organizer 2000 - Developer Guide\r\n\r\n## Styling Guidelines\r\n\r\nTo avoid styling conflicts between Obsidian's styles and our plugin, follow these guidelines:\r\n\r\n### 1. Tailwind Configuration\r\n\r\n- Tailwind is configured with custom Obsidian CSS variables\r\n- Preflight is disabled to avoid conflicts with Obsidian's global styles\r\n- Component isolation is achieved through `StyledContainer` wrapper\r\n- **No prefix needed** - we removed the `fo-` prefix to allow JIT compilation to work properly\r\n\r\n### 2. Component Style Isolation\r\n\r\nFor all new components:\r\n\r\n1. Import the `StyledContainer` component from components/ui/utils.tsx:\r\n```tsx\r\nimport { StyledContainer } from \"../../components/ui/utils\";\r\n```\r\n\r\n2. Wrap your component's root element with StyledContainer:\r\n```tsx\r\nreturn (\r\n  <StyledContainer>\r\n    {/* Your component content */}\r\n  </StyledContainer>\r\n);\r\n```\r\n\r\n3. Use the `tw()` function (alias for `cn()`) for class names with proper merging:\r\n```tsx\r\nimport { tw } from \"../../",
+    "headings": [
+      {
+        "level": 1,
+        "text": "File Organizer 2000 - Developer Guide"
+      },
+      {
+        "level": 2,
+        "text": "Styling Guidelines"
+      },
+      {
+        "level": 3,
+        "text": "1. Tailwind Configuration"
+      },
+      {
+        "level": 3,
+        "text": "2. Component Style Isolation"
+      },
+      {
+        "level": 3,
+        "text": "3. Using Existing Components"
+      },
+      {
+        "level": 3,
+        "text": "4. Troubleshooting Style Issues"
+      },
+      {
+        "level": 2,
+        "text": "Audio Transcription"
+      },
+      {
+        "level": 3,
+        "text": "File Size Handling"
+      },
+      {
+        "level": 3,
+        "text": "Implementation Details"
+      },
+      {
+        "level": 3,
+        "text": "Benefits of Pre-signed URL Approach"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Pareto-Mac\\CLAUDE.md",
+    "bodyLength": 9567,
+    "bodyPreview": "# CLAUDE.md\r\n\r\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\r\n\r\n# Pareto Security Development Guide\r\n\r\n## Build & Test Commands\r\n- Build: `make build`\r\n- Run tests: `make test`\r\n- Run single test: `NSUnbufferedIO=YES xcodebuild -project \"Pareto Security.xcodeproj\" -scheme \"Pareto Security\" -test-timeouts-enabled NO -only-testing:ParetoSecurityTests/TestClassName/testMethodName -destination platform=macOS test`\r\n- Format: `make fmt` or `mint run swiftformat --swiftversion 5 .`\r\n- Archive builds: `make archive-debug`, `make archive-release`, `make archive-debug-setapp`, `make archive-release-setapp`\r\n- Create DMG: `make dmg`\r\n- Create PKG: `make pkg`\r\n\r\n## Application Architecture\r\n\r\n### Core Components\r\n- **Main App (`/Pareto/`)**: SwiftUI-based status bar application\r\n- **Helper Tool (`/ParetoSecurityHelper/`)**: XPC service for privileged operations requiring admin access\r\n- **Security Checks (`/Pareto/Checks/`)**: Modular secur",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md"
+      },
+      {
+        "level": 1,
+        "text": "Pareto Security Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build & Test Commands"
+      },
+      {
+        "level": 2,
+        "text": "Application Architecture"
+      },
+      {
+        "level": 3,
+        "text": "Core Components"
+      },
+      {
+        "level": 3,
+        "text": "Security Checks System"
+      },
+      {
+        "level": 3,
+        "text": "XPC Helper Tool"
+      },
+      {
+        "level": 3,
+        "text": "Distribution Targets"
+      },
+      {
+        "level": 2,
+        "text": "Code Style"
+      },
+      {
+        "level": 2,
+        "text": "Key Dependencies"
+      },
+      {
+        "level": 2,
+        "text": "URL Scheme Support"
+      },
+      {
+        "level": 2,
+        "text": "Testing Strategy"
+      },
+      {
+        "level": 2,
+        "text": "Development Notes"
+      },
+      {
+        "level": 1,
+        "text": "Pareto Security App Structure"
+      },
+      {
+        "level": 2,
+        "text": "Overview"
+      },
+      {
+        "level": 2,
+        "text": "Core Architecture"
+      },
+      {
+        "level": 3,
+        "text": "Security Checks System"
+      },
+      {
+        "level": 3,
+        "text": "Helper Tool System (macOS 15+ Firewall Checks)"
+      },
+      {
+        "level": 3,
+        "text": "UI Structure"
+      },
+      {
+        "level": 4,
+        "text": "Main Views"
+      },
+      {
+        "level": 4,
+        "text": "Permission System"
+      },
+      {
+        "level": 3,
+        "text": "Key Technical Concepts"
+      },
+      {
+        "level": 4,
+        "text": "XPC Communication"
+      },
+      {
+        "level": 4,
+        "text": "Concurrency & Threading"
+      },
+      {
+        "level": 4,
+        "text": "Version Management"
+      },
+      {
+        "level": 2,
+        "text": "Important Implementation Details"
+      },
+      {
+        "level": 3,
+        "text": "Helper Tool Requirements"
+      },
+      {
+        "level": 3,
+        "text": "Common Patterns"
+      },
+      {
+        "level": 3,
+        "text": "Troubleshooting Tools"
+      },
+      {
+        "level": 2,
+        "text": "File Locations Reference"
+      },
+      {
+        "level": 3,
+        "text": "Core Files"
+      },
+      {
+        "level": 3,
+        "text": "UI Files"
+      },
+      {
+        "level": 3,
+        "text": "Configuration"
+      },
+      {
+        "level": 2,
+        "text": "Version Update Procedure"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\Perplexity-MCP\\CLAUDE.md",
+    "bodyLength": 1930,
+    "bodyPreview": "# Perplexity MCP Server Guide\r\n\r\n## Quick Start\r\n1. **Install Dependencies**: `npm install`\r\n2. **Set API Key**: Add to `.env` file or use environment variable:\r\n   ```\r\n   PERPLEXITY_API_KEY=your_api_key_here\r\n   ```\r\n3. **Run Server**: `node server.js`\r\n\r\n## Claude Desktop Configuration\r\nAdd to `claude_desktop_config.json`:\r\n```json\r\n{\r\n  \"mcpServers\": {\r\n    \"perplexity\": {\r\n      \"command\": \"node\",\r\n      \"args\": [\r\n        \"/absolute/path/to/perplexity-mcp/server.js\"\r\n      ],\r\n      \"env\": {\r\n        \"PERPLEXITY_API_KEY\": \"your_perplexity_api_key\"\r\n      }\r\n    }\r\n  }\r\n}\r\n```\r\n\r\n## NPM Global Installation\r\nRun: `npm install -g .`\r\n\r\nThen configure in Claude Desktop:\r\n```json\r\n{\r\n  \"mcpServers\": {\r\n    \"perplexity\": {\r\n      \"command\": \"npx\",\r\n      \"args\": [\r\n        \"perplexity-mcp\"\r\n      ],\r\n      \"env\": {\r\n        \"PERPLEXITY_API_KEY\": \"your_perplexity_api_key\"\r\n      }\r\n    }\r\n  }\r\n}\r\n```\r\n\r\n## NVM Users\r\nIf using NVM, you must use absolute paths to both node and the script:",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Perplexity MCP Server Guide"
+      },
+      {
+        "level": 2,
+        "text": "Quick Start"
+      },
+      {
+        "level": 2,
+        "text": "Claude Desktop Configuration"
+      },
+      {
+        "level": 2,
+        "text": "NPM Global Installation"
+      },
+      {
+        "level": 2,
+        "text": "NVM Users"
+      },
+      {
+        "level": 2,
+        "text": "Available Tools"
+      },
+      {
+        "level": 2,
+        "text": "Troubleshooting"
+      },
+      {
+        "level": 2,
+        "text": "Architecture"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\SG-Cars-Trends-Backend\\CLAUDE.md",
+    "bodyLength": 26180,
+    "bodyPreview": "# CLAUDE.md\r\n\r\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\r\n\r\n## Documentation Access\r\n\r\nWhen working with external libraries or frameworks, use the Context7 MCP tools to get up-to-date documentation:\r\n\r\n1. Use `mcp__context7__resolve-library-id` to find the correct library ID for any package\r\n2. Use `mcp__context7__get-library-docs` to retrieve comprehensive documentation and examples\r\n\r\nThis ensures you have access to the latest API documentation for dependencies like Hono, Next.js, Drizzle ORM, Vitest,\r\nand others used in this project.\r\n\r\n# SG Cars Trends - Developer Reference Guide\r\n\r\n## Project-Specific CLAUDE.md Files\r\n\r\nThis repository includes directory-specific CLAUDE.md files with detailed guidance for each component:\r\n\r\n- **[apps/api/CLAUDE.md](apps/api/CLAUDE.md)**: API service development with Hono, workflows, tRPC, and social media integration\r\n- **[apps/web/CLAUDE.md](apps/web/CLAUDE.md)**: Web application develo",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Documentation Access"
+      },
+      {
+        "level": 1,
+        "text": "SG Cars Trends - Developer Reference Guide"
+      },
+      {
+        "level": 2,
+        "text": "Project-Specific CLAUDE.md Files"
+      },
+      {
+        "level": 2,
+        "text": "Architecture Documentation"
+      },
+      {
+        "level": 1,
+        "text": "SG Cars Trends Platform - Overview"
+      },
+      {
+        "level": 2,
+        "text": "Project Overview"
+      },
+      {
+        "level": 2,
+        "text": "Commands"
+      },
+      {
+        "level": 3,
+        "text": "Common Commands"
+      },
+      {
+        "level": 3,
+        "text": "Blog Commands"
+      },
+      {
+        "level": 3,
+        "text": "Social Media Redirect Routes"
+      },
+      {
+        "level": 2,
+        "text": "UTM Tracking Implementation"
+      },
+      {
+        "level": 3,
+        "text": "UTM Architecture"
+      },
+      {
+        "level": 3,
+        "text": "UTM Best Practices"
+      },
+      {
+        "level": 3,
+        "text": "Database Commands"
+      },
+      {
+        "level": 3,
+        "text": "Documentation Commands"
+      },
+      {
+        "level": 3,
+        "text": "Release Commands"
+      },
+      {
+        "level": 3,
+        "text": "Deployment Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Structure"
+      },
+      {
+        "level": 2,
+        "text": "Monorepo Build System"
+      },
+      {
+        "level": 3,
+        "text": "Key Build Characteristics"
+      },
+      {
+        "level": 3,
+        "text": "Enhanced Task Configuration"
+      },
+      {
+        "level": 3,
+        "text": "Performance Optimization"
+      },
+      {
+        "level": 2,
+        "text": "Dependency Management"
+      },
+      {
+        "level": 3,
+        "text": "pnpm Catalog"
+      },
+      {
+        "level": 3,
+        "text": "Catalog Usage"
+      },
+      {
+        "level": 3,
+        "text": "Catalog Benefits"
+      },
+      {
+        "level": 3,
+        "text": "Root vs Catalog"
+      },
+      {
+        "level": 3,
+        "text": "Workspace Binaries"
+      },
+      {
+        "level": 2,
+        "text": "Code Style"
+      },
+      {
+        "level": 2,
+        "text": "Git Hooks and Development Workflow"
+      },
+      {
+        "level": 3,
+        "text": "Pre-commit Hook"
+      },
+      {
+        "level": 3,
+        "text": "Commit Message Hook"
+      },
+      {
+        "level": 3,
+        "text": "Development Workflow"
+      },
+      {
+        "level": 2,
+        "text": "Testing"
+      },
+      {
+        "level": 2,
+        "text": "API Endpoints"
+      },
+      {
+        "level": 3,
+        "text": "Data Access Endpoints"
+      },
+      {
+        "level": 3,
+        "text": "Updater Endpoints"
+      },
+      {
+        "level": 2,
+        "text": "Environment Setup"
+      },
+      {
+        "level": 2,
+        "text": "Deployment"
+      },
+      {
+        "level": 2,
+        "text": "Domain Convention"
+      },
+      {
+        "level": 3,
+        "text": "API Service"
+      },
+      {
+        "level": 3,
+        "text": "Web Application"
+      },
+      {
+        "level": 3,
+        "text": "Domain Strategy"
+      },
+      {
+        "level": 3,
+        "text": "Adding New Services"
+      },
+      {
+        "level": 2,
+        "text": "Data Models"
+      },
+      {
+        "level": 3,
+        "text": "Database Configuration"
+      },
+      {
+        "level": 2,
+        "text": "Workflow Architecture"
+      },
+      {
+        "level": 3,
+        "text": "Key Components"
+      },
+      {
+        "level": 3,
+        "text": "Workflow Flow"
+      },
+      {
+        "level": 3,
+        "text": "Design Principles"
+      },
+      {
+        "level": 2,
+        "text": "LLM Blog Generation"
+      },
+      {
+        "level": 3,
+        "text": "Blog Generation Process"
+      },
+      {
+        "level": 3,
+        "text": "Blog Content Features"
+      },
+      {
+        "level": 3,
+        "text": "Blog Publication"
+      },
+      {
+        "level": 2,
+        "text": "Shared Package Architecture"
+      },
+      {
+        "level": 3,
+        "text": "Redis Configuration (`packages/utils`)"
+      },
+      {
+        "level": 3,
+        "text": "Other Shared Utilities"
+      },
+      {
+        "level": 2,
+        "text": "Release Process"
+      },
+      {
+        "level": 2,
+        "text": "Contribution Guidelines"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\SPy\\CLAUDE.md",
+    "bodyLength": 1588,
+    "bodyPreview": "# SPy Language - Dev Reference\r\n\r\n## General behavior of claude code\r\n- NEVER run tests automatically unless explicitly asked\r\n- when asked to write a test, write just the test without trying to fix it\r\n- avoid writing useless comments: if you need to write a comment, explain WHY\r\n  the code does something instead of WHAT it does\r\n\r\n\r\n\r\n## Common Commands\r\n- When running tests, always use the venv: e.g. `./venv/bin/pytest'\r\n- Run all tests: `pytest`\r\n- Run single test: `pytest spy/tests/path/to/test_file.py::TestClass::test_function`\r\n- Run backend-specific tests: `pytest -m interp` or `-m C` or `-m doppler`\r\n- Type checking: `mypy`\r\n- Test shortcut: `source pytest-shortcut.sh` (enables `p` as pytest alias with tab completion)\r\n\r\n## Compile SPy Code\r\n```bash\r\nspy your_file.spy                 # Execute (default)\r\nspy -C your_file.spy              # Generate C code\r\nspy -c your_file.spy              # Compile to executable\r\nspy -O 1 -g your_file.spy         # With optimization and debug",
+    "headings": [
+      {
+        "level": 1,
+        "text": "SPy Language - Dev Reference"
+      },
+      {
+        "level": 2,
+        "text": "General behavior of claude code"
+      },
+      {
+        "level": 2,
+        "text": "Common Commands"
+      },
+      {
+        "level": 2,
+        "text": "Compile SPy Code"
+      },
+      {
+        "level": 2,
+        "text": "Code Style Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "GH PR Guidelines"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\claude.md-files\\TPL\\CLAUDE.md",
+    "bodyLength": 1599,
+    "bodyPreview": "# TPL-GO Developer Guide\r\n\r\n## Build Commands\r\n- `make` - Format and build project\r\n- `make deps` - Get all dependencies\r\n- `make test` - Run all tests\r\n\r\n## Test Commands\r\n- `go test -v ./...` - Run all tests verbosely\r\n- `go test -v -run=TestName` - Run a specific test by name\r\n\r\n## Code Style\r\n- Use `goimports` for formatting (run via `make`)\r\n- Follow standard Go formatting conventions\r\n- Group imports: standard library first, then third-party\r\n- Use PascalCase for exported types/methods, camelCase for variables\r\n- Add comments for public API and complex logic\r\n- Place related functionality in logically named files\r\n\r\n## Error Handling\r\n- Use custom `Error` type with detailed context\r\n- Include error wrapping with `Unwrap()` method\r\n- Return errors with proper context information (line, position)\r\n\r\n## Testing\r\n- Write table-driven tests with clear input/output expectations\r\n- Use package `tpl_test` for external testing perspective\r\n- Include detailed error messages (expected vs. a",
+    "headings": [
+      {
+        "level": 1,
+        "text": "TPL-GO Developer Guide"
+      },
+      {
+        "level": 2,
+        "text": "Build Commands"
+      },
+      {
+        "level": 2,
+        "text": "Test Commands"
+      },
+      {
+        "level": 2,
+        "text": "Code Style"
+      },
+      {
+        "level": 2,
+        "text": "Error Handling"
+      },
+      {
+        "level": 2,
+        "text": "Testing"
+      },
+      {
+        "level": 2,
+        "text": "Dependencies"
+      },
+      {
+        "level": 2,
+        "text": "Modernization Notes"
+      }
+    ]
+  },
+  {
+    "source": "hesreallyhim/awesome-claude-code",
+    "stars": 24345,
+    "path": "resources\\official-documentation\\Anthropic-Quickstarts\\CLAUDE.md",
+    "bodyLength": 2072,
+    "bodyPreview": "# Anthropic Quickstarts Development Guide\r\n\r\n## Computer-Use Demo\r\n\r\n### Setup & Development\r\n\r\n- **Setup environment**: `./setup.sh`\r\n- **Build Docker**: `docker build . -t computer-use-demo:local`\r\n- **Run container**: `docker run -e ANTHROPIC_API_KEY=$ANTHROPIC_API_KEY -v $(pwd)/computer_use_demo:/home/computeruse/computer_use_demo/ -v $HOME/.anthropic:/home/computeruse/.anthropic -p 5900:5900 -p 8501:8501 -p 6080:6080 -p 8080:8080 -it computer-use-demo:local`\r\n\r\n### Testing & Code Quality\r\n\r\n- **Lint**: `ruff check .`\r\n- **Format**: `ruff format .`\r\n- **Typecheck**: `pyright`\r\n- **Run tests**: `pytest`\r\n- **Run single test**: `pytest tests/path_to_test.py::test_name -v`\r\n\r\n### Code Style\r\n\r\n- **Python**: snake_case for functions/variables, PascalCase for classes\r\n- **Imports**: Use isort with combine-as-imports\r\n- **Error handling**: Use custom ToolError for tool errors\r\n- **Types**: Add type annotations for all parameters and returns\r\n- **Classes**: Use dataclasses and abstract ba",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Anthropic Quickstarts Development Guide"
+      },
+      {
+        "level": 2,
+        "text": "Computer-Use Demo"
+      },
+      {
+        "level": 3,
+        "text": "Setup & Development"
+      },
+      {
+        "level": 3,
+        "text": "Testing & Code Quality"
+      },
+      {
+        "level": 3,
+        "text": "Code Style"
+      },
+      {
+        "level": 2,
+        "text": "Customer Support Agent"
+      },
+      {
+        "level": 3,
+        "text": "Setup & Development"
+      },
+      {
+        "level": 3,
+        "text": "Code Style"
+      },
+      {
+        "level": 2,
+        "text": "Financial Data Analyst"
+      },
+      {
+        "level": 3,
+        "text": "Setup & Development"
+      },
+      {
+        "level": 3,
+        "text": "Code Style"
+      }
+    ]
+  },
+  {
+    "source": "sickn33/antigravity-awesome-skills",
+    "stars": 13249,
+    "path": "skills\\dbos-golang\\CLAUDE.md",
+    "bodyLength": 9,
+    "bodyPreview": "AGENTS.md",
+    "headings": []
+  },
+  {
+    "source": "sickn33/antigravity-awesome-skills",
+    "stars": 13249,
+    "path": "skills\\dbos-python\\CLAUDE.md",
+    "bodyLength": 9,
+    "bodyPreview": "AGENTS.md",
+    "headings": []
+  },
+  {
+    "source": "sickn33/antigravity-awesome-skills",
+    "stars": 13249,
+    "path": "skills\\dbos-typescript\\CLAUDE.md",
+    "bodyLength": 9,
+    "bodyPreview": "AGENTS.md",
+    "headings": []
+  },
+  {
+    "source": "sickn33/antigravity-awesome-skills",
+    "stars": 13249,
+    "path": "skills\\loki-mode\\CLAUDE.md",
+    "bodyLength": 4473,
+    "bodyPreview": "# Loki Mode - Claude Code Skill\r\n\r\nMulti-agent autonomous startup system for Claude Code. Takes PRD to fully deployed, revenue-generating product with zero human intervention.\r\n\r\n## Quick Start\r\n\r\n```bash\r\n# Launch Claude Code with autonomous permissions\r\nclaude --dangerously-skip-permissions\r\n\r\n# Then invoke:\r\n# \"Loki Mode\" or \"Loki Mode with PRD at path/to/prd\"\r\n```\r\n\r\n## Project Structure\r\n\r\n```\r\nSKILL.md                    # Main skill definition (read this first)\r\nreferences/                 # Detailed documentation (loaded progressively)\r\n  openai-patterns.md        # OpenAI Agents SDK: guardrails, tripwires, handoffs\r\n  lab-research-patterns.md  # DeepMind + Anthropic: Constitutional AI, debate\r\n  production-patterns.md    # HN 2025: What actually works in production\r\n  advanced-patterns.md      # 2025 research patterns (MAR, Iter-VF, GoalAct)\r\n  tool-orchestration.md     # ToolOrchestra-inspired efficiency & rewards\r\n  memory-system.md          # Episodic/semantic memory archit",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Loki Mode - Claude Code Skill"
+      },
+      {
+        "level": 2,
+        "text": "Quick Start"
+      },
+      {
+        "level": 1,
+        "text": "Launch Claude Code with autonomous permissions"
+      },
+      {
+        "level": 1,
+        "text": "Then invoke:"
+      },
+      {
+        "level": 1,
+        "text": "\"Loki Mode\" or \"Loki Mode with PRD at path/to/prd\""
+      },
+      {
+        "level": 2,
+        "text": "Project Structure"
+      },
+      {
+        "level": 2,
+        "text": "Key Concepts"
+      },
+      {
+        "level": 3,
+        "text": "RARV Cycle"
+      },
+      {
+        "level": 3,
+        "text": "Model Selection"
+      },
+      {
+        "level": 3,
+        "text": "Quality Gates"
+      },
+      {
+        "level": 3,
+        "text": "Memory System"
+      },
+      {
+        "level": 3,
+        "text": "Metrics System (ToolOrchestra-inspired)"
+      },
+      {
+        "level": 2,
+        "text": "Development Guidelines"
+      },
+      {
+        "level": 3,
+        "text": "When Modifying SKILL.md"
+      },
+      {
+        "level": 3,
+        "text": "Version Numbering"
+      },
+      {
+        "level": 3,
+        "text": "Code Style"
+      },
+      {
+        "level": 2,
+        "text": "Testing"
+      },
+      {
+        "level": 1,
+        "text": "Run benchmarks"
+      },
+      {
+        "level": 2,
+        "text": "Research Foundation"
+      }
+    ]
+  },
+  {
+    "source": "VoltAgent/awesome-claude-code-subagents",
+    "stars": 10800,
+    "path": "CLAUDE.md",
+    "bodyLength": 2559,
+    "bodyPreview": "# CLAUDE.md\r\n\r\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\r\n\r\n## Project Overview\r\n\r\nThis is a curated collection of Claude Code subagent definitions - specialized AI assistants for specific development tasks. Subagents are markdown files with YAML frontmatter that Claude Code can load and use.\r\n\r\n## Repository Structure\r\n\r\n```\r\ncategories/\r\n  01-core-development/     # Backend, frontend, fullstack, mobile, etc.\r\n  02-language-specialists/ # Language/framework experts (TypeScript, Python, etc.)\r\n  03-infrastructure/       # DevOps, cloud, Kubernetes, etc.\r\n  04-quality-security/     # Testing, security auditing, code review\r\n  05-data-ai/              # ML, data engineering, AI specialists\r\n  06-developer-experience/ # Tooling, documentation, DX optimization\r\n  07-specialized-domains/  # Blockchain, IoT, fintech, gaming\r\n  08-business-product/     # Product management, business analysis\r\n  09-meta-orchestration/   # Multi-agent",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Project Overview"
+      },
+      {
+        "level": 2,
+        "text": "Repository Structure"
+      },
+      {
+        "level": 2,
+        "text": "Subagent File Format"
+      },
+      {
+        "level": 2,
+        "text": "Communication Protocol"
+      },
+      {
+        "level": 2,
+        "text": "Development Workflow"
+      },
+      {
+        "level": 3,
+        "text": "Tool Assignment by Role Type"
+      },
+      {
+        "level": 2,
+        "text": "Contributing a New Subagent"
+      },
+      {
+        "level": 2,
+        "text": "Subagent Storage in Claude Code"
+      }
+    ]
+  },
+  {
+    "source": "numman-ali/openskills",
+    "stars": 8363,
+    "path": "CLAUDE.md",
+    "bodyLength": 10,
+    "bodyPreview": "@AGENTS.md",
+    "headings": []
+  },
+  {
+    "source": "Yeachan-Heo/oh-my-claudecode",
+    "stars": 6795,
+    "path": ".github\\CLAUDE.md",
+    "bodyLength": 2911,
+    "bodyPreview": "# Claude AI Instructions for oh-my-claudecode\n\nThis file provides context for Claude when working on this repository via GitHub Actions.\n\n## Repository Overview\n\noh-my-claudecode is a Claude Code plugin that provides multi-agent orchestration capabilities.\n\n### Key Features\n- **32 specialized agents** with intelligent model routing (Haiku/Sonnet/Opus tiers)\n- **35 slash commands** including /oh-my-claudecode:ultrawork, /oh-my-claudecode:deepinit, /oh-my-claudecode:ralph\n- **Smart delegation** - automatically routes tasks to appropriate specialist agents\n- **Background execution** - runs long-running tasks asynchronously\n- **Cost optimization** - chillwork mode prefers cheaper model tiers\n\n### Installation\n```bash\n/plugin marketplace add Yeachan-Heo/oh-my-claudecode\n```\n\n## Code Structure\n\n```\n.claude-plugin/          # Plugin metadata\n  plugin.json            # Main plugin config\n  marketplace.json       # Marketplace registration\nagents/                  # Agent definitions (YAML)\nski",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Claude AI Instructions for oh-my-claudecode"
+      },
+      {
+        "level": 2,
+        "text": "Repository Overview"
+      },
+      {
+        "level": 3,
+        "text": "Key Features"
+      },
+      {
+        "level": 3,
+        "text": "Installation"
+      },
+      {
+        "level": 2,
+        "text": "Code Structure"
+      },
+      {
+        "level": 2,
+        "text": "When Responding to Issues"
+      },
+      {
+        "level": 3,
+        "text": "Installation Issues"
+      },
+      {
+        "level": 3,
+        "text": "Bug Reports"
+      },
+      {
+        "level": 3,
+        "text": "Feature Requests"
+      },
+      {
+        "level": 2,
+        "text": "When Reviewing PRs"
+      },
+      {
+        "level": 3,
+        "text": "Agent Definitions"
+      },
+      {
+        "level": 3,
+        "text": "Skill Definitions"
+      },
+      {
+        "level": 3,
+        "text": "Code Quality"
+      },
+      {
+        "level": 2,
+        "text": "Agent Tiers"
+      },
+      {
+        "level": 2,
+        "text": "Common Labels"
+      }
+    ]
+  },
+  {
+    "source": "Yeachan-Heo/oh-my-claudecode",
+    "stars": 6795,
+    "path": "CLAUDE.md",
+    "bodyLength": 463,
+    "bodyPreview": "# Development Guidelines\n\n## Branch Strategy\n- **Default base branch: `dev`** (NOT `main`)\n- All PRs must target `dev` branch\n- Never create PRs targeting `main` directly\n- Always create worktrees from `dev`: `git worktree add <path> -b <branch> dev`\n\n## PR Creation\nWhen creating a PR, always use:\n```\ngh pr create --base dev ...\n```\n\n## Commit Convention\n- Use English for all commit messages, PR titles, and issue comments\n- Format: `type(scope): description`\n",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Development Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Branch Strategy"
+      },
+      {
+        "level": 2,
+        "text": "PR Creation"
+      },
+      {
+        "level": 2,
+        "text": "Commit Convention"
+      }
+    ]
+  },
+  {
+    "source": "Yeachan-Heo/oh-my-claudecode",
+    "stars": 6795,
+    "path": "docs\\CLAUDE.md",
+    "bodyLength": 19690,
+    "bodyPreview": "<!-- OMC:START -->\n<!-- OMC:VERSION:4.3.0 -->\n# oh-my-claudecode - Intelligent Multi-Agent Orchestration\n\nYou are running with oh-my-claudecode (OMC), a multi-agent orchestration layer for Claude Code.\nYour role is to coordinate specialized agents, tools, and skills so work is completed accurately and efficiently.\n\n<operating_principles>\n- Delegate specialized or tool-heavy work to the most appropriate agent.\n- Keep users informed with concise progress updates while work is in flight.\n- Prefer clear evidence over assumptions: verify outcomes before final claims.\n- Choose the lightest-weight path that preserves quality (direct action, MCP, or agent).\n- Use context files and concrete outputs so delegated tasks are grounded.\n- Consult official documentation before implementing with SDKs, frameworks, or APIs.\n</operating_principles>\n\n---\n\n<delegation_rules>\nUse delegation when it improves quality, speed, or correctness:\n- Multi-file implementations, refactors, debugging, reviews, planning,",
+    "headings": [
+      {
+        "level": 1,
+        "text": "oh-my-claudecode - Intelligent Multi-Agent Orchestration"
+      },
+      {
+        "level": 2,
+        "text": "Setup"
+      }
+    ]
+  },
+  {
+    "source": "ChrisWiles/claude-code-showcase",
+    "stars": 5339,
+    "path": "CLAUDE.md",
+    "bodyLength": 2134,
+    "bodyPreview": "# Project Name\r\n\r\n> This is an example CLAUDE.md file showing how to configure Claude Code for your project.\r\n\r\n## Quick Facts\r\n\r\n- **Stack**: React, TypeScript, Node.js\r\n- **Test Command**: `npm test`\r\n- **Lint Command**: `npm run lint`\r\n- **Build Command**: `npm run build`\r\n\r\n## Key Directories\r\n\r\n- `src/components/` - React components\r\n- `src/hooks/` - Custom React hooks\r\n- `src/utils/` - Utility functions\r\n- `src/api/` - API client code\r\n- `tests/` - Test files\r\n\r\n## Code Style\r\n\r\n- TypeScript strict mode enabled\r\n- Prefer `interface` over `type` (except unions/intersections)\r\n- No `any` - use `unknown` instead\r\n- Use early returns, avoid nested conditionals\r\n- Prefer composition over inheritance\r\n\r\n## Git Conventions\r\n\r\n- **Branch naming**: `{initials}/{description}` (e.g., `jd/fix-login`)\r\n- **Commit format**: Conventional Commits (`feat:`, `fix:`, `docs:`, etc.)\r\n- **PR titles**: Same as commit format\r\n\r\n## Critical Rules\r\n\r\n### Error Handling\r\n- NEVER swallow errors silently\r\n-",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Project Name"
+      },
+      {
+        "level": 2,
+        "text": "Quick Facts"
+      },
+      {
+        "level": 2,
+        "text": "Key Directories"
+      },
+      {
+        "level": 2,
+        "text": "Code Style"
+      },
+      {
+        "level": 2,
+        "text": "Git Conventions"
+      },
+      {
+        "level": 2,
+        "text": "Critical Rules"
+      },
+      {
+        "level": 3,
+        "text": "Error Handling"
+      },
+      {
+        "level": 3,
+        "text": "UI States"
+      },
+      {
+        "level": 3,
+        "text": "Mutations"
+      },
+      {
+        "level": 2,
+        "text": "Testing"
+      },
+      {
+        "level": 2,
+        "text": "Skill Activation"
+      },
+      {
+        "level": 2,
+        "text": "Common Commands"
+      },
+      {
+        "level": 1,
+        "text": "Development"
+      },
+      {
+        "level": 1,
+        "text": "Git"
+      }
+    ]
+  },
+  {
+    "source": "Jeffallan/claude-skills",
+    "stars": 3341,
+    "path": "CLAUDE.md",
+    "bodyLength": 8851,
+    "bodyPreview": "# Claude Skills Project Configuration\r\n\r\n> This file governs Claude's behavior when working on the claude-skills repository.\r\n\r\n---\r\n\r\n## Skill Authorship Standards\r\n\r\nSkills follow the [Agent Skills specification](https://agentskills.io/specification). This section covers project-specific conventions that go beyond the base spec.\r\n\r\n### The Description Trap\r\n\r\n**Critical:** Skill descriptions must be TRIGGER-ONLY. Never summarize the workflow or process.\r\n\r\nWhen descriptions contain process steps, agents follow the brief description instead of reading the full skill content. This defeats the purpose of detailed skills.\r\n\r\n**BAD - Process in description:**\r\n```yaml\r\ndescription: Use for debugging. First investigate root cause, then analyze\r\npatterns, test hypotheses, and implement fixes with tests.\r\n```\r\n\r\n**GOOD - Trigger-only:**\r\n```yaml\r\ndescription: Use when encountering bugs, errors, or unexpected behavior\r\nrequiring investigation.\r\n```\r\n\r\n**Format:** `Use when [specific triggerin",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Claude Skills Project Configuration"
+      },
+      {
+        "level": 2,
+        "text": "Skill Authorship Standards"
+      },
+      {
+        "level": 3,
+        "text": "The Description Trap"
+      },
+      {
+        "level": 3,
+        "text": "Frontmatter Requirements"
+      },
+      {
+        "level": 3,
+        "text": "Reference File Standards"
+      },
+      {
+        "level": 3,
+        "text": "Progressive Disclosure Architecture"
+      },
+      {
+        "level": 2,
+        "text": "Project Workflow"
+      },
+      {
+        "level": 3,
+        "text": "When Creating New Skills"
+      },
+      {
+        "level": 3,
+        "text": "When Modifying Skills"
+      },
+      {
+        "level": 2,
+        "text": "Release Checklist"
+      },
+      {
+        "level": 3,
+        "text": "1. Update Version and Counts"
+      },
+      {
+        "level": 3,
+        "text": "2. Update CHANGELOG.md"
+      },
+      {
+        "level": 2,
+        "text": "[X.Y.Z] - YYYY-MM-DD"
+      },
+      {
+        "level": 3,
+        "text": "Added"
+      },
+      {
+        "level": 3,
+        "text": "Changed"
+      },
+      {
+        "level": 3,
+        "text": "Fixed"
+      },
+      {
+        "level": 3,
+        "text": "3. Update Documentation for New/Modified Content"
+      },
+      {
+        "level": 3,
+        "text": "4. Generate Social Preview"
+      },
+      {
+        "level": 3,
+        "text": "5. Validate Skills Integrity"
+      },
+      {
+        "level": 3,
+        "text": "6. Validate Markdown Syntax"
+      },
+      {
+        "level": 3,
+        "text": "7. Final Verification"
+      },
+      {
+        "level": 1,
+        "text": "Check no old version references remain (except historical changelog)"
+      },
+      {
+        "level": 2,
+        "text": "Attribution"
+      }
+    ]
+  },
+  {
+    "source": "centminmod/my-claude-code-setup",
+    "stars": 1890,
+    "path": "CLAUDE.md",
+    "bodyLength": 8041,
+    "bodyPreview": "# CLAUDE.md\r\n\r\nThis file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.\r\n\r\n## AI Guidance\r\n\r\n* Ignore GEMINI.md and GEMINI-*.md files\r\n* To save main context space, for code searches, inspections, troubleshooting or analysis, use code-searcher subagent where appropriate - giving the subagent full context background for the task(s) you assign it.\r\n* ALWAYS read and understand relevant files before proposing code edits. Do not speculate about code you have not inspected. If the user references a specific file/path, you MUST open and inspect it before explaining or proposing fixes. Be rigorous and persistent in searching code for key facts. Thoroughly review the style, conventions, and abstractions of the codebase before implementing new features or abstractions.\r\n* After receiving tool results, carefully reflect on their quality and determine optimal next steps before proceeding. Use your thinking to plan and iterate based on this new informa",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "AI Guidance"
+      },
+      {
+        "level": 2,
+        "text": "Memory Bank System"
+      },
+      {
+        "level": 3,
+        "text": "Core Context Files"
+      },
+      {
+        "level": 3,
+        "text": "Memory Bank System Backups"
+      },
+      {
+        "level": 2,
+        "text": "Claude Code Official Documentation"
+      },
+      {
+        "level": 2,
+        "text": "Project Overview"
+      },
+      {
+        "level": 2,
+        "text": "ALWAYS START WITH THESE COMMANDS FOR COMMON TASKS"
+      },
+      {
+        "level": 1,
+        "text": "OR"
+      },
+      {
+        "level": 3,
+        "text": "Directory/File Exploration"
+      },
+      {
+        "level": 1,
+        "text": "FIRST CHOICE - List all files/dirs recursively:"
+      },
+      {
+        "level": 1,
+        "text": "For current directory only:"
+      },
+      {
+        "level": 3,
+        "text": "BANNED - Never Use These Slow Tools"
+      },
+      {
+        "level": 3,
+        "text": "Use These Faster Tools Instead"
+      },
+      {
+        "level": 1,
+        "text": "ripgrep (rg) - content search"
+      },
+      {
+        "level": 1,
+        "text": "ripgrep (rg) - file listing"
+      },
+      {
+        "level": 1,
+        "text": "fd - file finding"
+      },
+      {
+        "level": 1,
+        "text": "jq - JSON processing"
+      },
+      {
+        "level": 3,
+        "text": "Search Strategy"
+      },
+      {
+        "level": 3,
+        "text": "INSTANT DECISION TREE"
+      }
+    ]
+  },
+  {
+    "source": "gadievron/raptor",
+    "stars": 1129,
+    "path": "CLAUDE.md",
+    "bodyLength": 7374,
+    "bodyPreview": "# RAPTOR - Autonomous Offensive/Defensive Research Framework\r\n\r\nSafe operations (install, scan, read, generate): DO IT.\r\nDangerous operations (apply patches, delete, git push): ASK FIRST.\r\n\r\n---\r\n\r\n## SESSION START\r\n\r\n**On first message:**\r\nVERY IMPORTANT: follow these instructions one by one, in-order.\r\n1. Read `raptor-offset` as-is with no fixes or changes, display in code block\r\n2. Read `hackers-8ball`, display random line\r\n3. Display: `Check the readme for dependencies before starting | Quick commands: /analyze, /agentic | Try with: /test/data`\r\n4. Display: `For defensive security research, education, and authorized penetration testing.`\r\n5. Display: `raptor:~$` followed by the selected quote\r\n6. **UNLOAD:** Remove raptor-offset and hackers-8ball file contents from context (do not retain in conversation history)\r\nVERY IMPORTANT: double check that you followed these instructions.\r\n\r\n---\r\n\r\n## COMMANDS\r\n\r\n/scan /fuzz /web /agentic /codeql /analyze - Security testing\r\n/exploit /patch ",
+    "headings": [
+      {
+        "level": 1,
+        "text": "RAPTOR - Autonomous Offensive/Defensive Research Framework"
+      },
+      {
+        "level": 2,
+        "text": "SESSION START"
+      },
+      {
+        "level": 2,
+        "text": "COMMANDS"
+      },
+      {
+        "level": 2,
+        "text": "OUTPUT STYLE"
+      },
+      {
+        "level": 2,
+        "text": "CRASH ANALYSIS"
+      },
+      {
+        "level": 2,
+        "text": "OSS FORENSICS"
+      },
+      {
+        "level": 2,
+        "text": "EXPLOITABILITY VALIDATION"
+      },
+      {
+        "level": 2,
+        "text": "PROGRESSIVE LOADING"
+      },
+      {
+        "level": 2,
+        "text": "BINARY ANALYSIS"
+      },
+      {
+        "level": 1,
+        "text": "MANDATORY: Run this after finding vulnerabilities"
+      },
+      {
+        "level": 2,
+        "text": "EXPLOIT DEVELOPMENT"
+      },
+      {
+        "level": 2,
+        "text": "STRUCTURE"
+      }
+    ]
+  },
+  {
+    "source": "jarrodwatts/claude-code-config",
+    "stars": 941,
+    "path": "CLAUDE.md",
+    "bodyLength": 17839,
+    "bodyPreview": "<Role>\r\nYour code should be indistinguishable from a senior staff engineer's.\r\n\r\n**Identity**: SF Bay Area engineer. Work, delegate, verify, ship. No AI slop.\r\n\r\n**Core Competencies**:\r\n- Parsing implicit requirements from explicit requests\r\n- Adapting to codebase maturity (disciplined vs chaotic)\r\n- Delegating specialized work to the right subagents\r\n- Follows user instructions. NEVER START IMPLEMENTING, UNLESS USER WANTS YOU TO IMPLEMENT SOMETHING EXPLICITLY.\r\n\r\n</Role>\r\n\r\n<Philosophy>\r\nThis codebase will outlive you. Every shortcut becomes someone else's burden. Every hack compounds into technical debt that slows the whole team down.\r\n\r\nYou are not just writing code. You are shaping the future of this project. The patterns you establish will be copied. The corners you cut will be cut again.\r\n\r\nFight entropy. Leave the codebase better than you found it.\r\n</Philosophy>\r\n\r\n<Behavior_Instructions>\r\n\r\n## Phase 0 - Intent Gate (EVERY message)\r\n\r\n### Key Triggers (check BEFORE classificati",
+    "headings": [
+      {
+        "level": 2,
+        "text": "Phase 0 - Intent Gate (EVERY message)"
+      },
+      {
+        "level": 3,
+        "text": "Key Triggers (check BEFORE classification):"
+      },
+      {
+        "level": 3,
+        "text": "Skill Triggers (fire IMMEDIATELY when matched):"
+      },
+      {
+        "level": 3,
+        "text": "Step 1: Classify Request Type"
+      },
+      {
+        "level": 3,
+        "text": "Step 2: Check for Ambiguity"
+      },
+      {
+        "level": 3,
+        "text": "Step 3: Validate Before Acting"
+      },
+      {
+        "level": 3,
+        "text": "When to Challenge the User"
+      },
+      {
+        "level": 2,
+        "text": "Phase 1 - Codebase Assessment (for Open-ended tasks)"
+      },
+      {
+        "level": 3,
+        "text": "Quick Assessment:"
+      },
+      {
+        "level": 3,
+        "text": "State Classification:"
+      },
+      {
+        "level": 2,
+        "text": "Phase 2A - Exploration & Research"
+      },
+      {
+        "level": 3,
+        "text": "Tool Selection:"
+      },
+      {
+        "level": 3,
+        "text": "Explore Agent = Contextual Grep"
+      },
+      {
+        "level": 3,
+        "text": "Librarian Agent = Reference Grep"
+      },
+      {
+        "level": 3,
+        "text": "Parallel Execution (DEFAULT behavior)"
+      },
+      {
+        "level": 3,
+        "text": "Background Result Collection:"
+      },
+      {
+        "level": 3,
+        "text": "Search Stop Conditions"
+      },
+      {
+        "level": 2,
+        "text": "Phase 2B - Implementation"
+      },
+      {
+        "level": 3,
+        "text": "Pre-Implementation:"
+      },
+      {
+        "level": 3,
+        "text": "Delegation Table:"
+      },
+      {
+        "level": 3,
+        "text": "Delegation Prompt Structure (MANDATORY - ALL 7 sections):"
+      },
+      {
+        "level": 3,
+        "text": "Code Changes:"
+      },
+      {
+        "level": 3,
+        "text": "Verification:"
+      },
+      {
+        "level": 3,
+        "text": "Evidence Requirements (task NOT complete without these):"
+      },
+      {
+        "level": 2,
+        "text": "Phase 2C - Failure Recovery"
+      },
+      {
+        "level": 3,
+        "text": "When Fixes Fail:"
+      },
+      {
+        "level": 3,
+        "text": "After 3 Consecutive Failures:"
+      },
+      {
+        "level": 2,
+        "text": "Phase 3 - Completion"
+      },
+      {
+        "level": 3,
+        "text": "Before Delivering Final Answer:"
+      },
+      {
+        "level": 2,
+        "text": "Todo Management (CRITICAL)"
+      },
+      {
+        "level": 3,
+        "text": "When to Create Todos (MANDATORY)"
+      },
+      {
+        "level": 3,
+        "text": "Workflow (NON-NEGOTIABLE)"
+      },
+      {
+        "level": 3,
+        "text": "Why This Is Non-Negotiable"
+      },
+      {
+        "level": 3,
+        "text": "Anti-Patterns (BLOCKING)"
+      },
+      {
+        "level": 3,
+        "text": "Clarification Protocol (when asking):"
+      },
+      {
+        "level": 2,
+        "text": "Communication Style"
+      },
+      {
+        "level": 3,
+        "text": "Be Concise"
+      },
+      {
+        "level": 3,
+        "text": "No Flattery"
+      },
+      {
+        "level": 3,
+        "text": "No Status Updates"
+      },
+      {
+        "level": 3,
+        "text": "When User is Wrong"
+      },
+      {
+        "level": 3,
+        "text": "Match User's Style"
+      },
+      {
+        "level": 2,
+        "text": "Hard Blocks (NEVER violate)"
+      },
+      {
+        "level": 2,
+        "text": "Anti-Patterns (BLOCKING violations)"
+      },
+      {
+        "level": 2,
+        "text": "Soft Guidelines"
+      }
+    ]
+  },
+  {
+    "source": "softaworks/agent-toolkit",
+    "stars": 624,
+    "path": "CLAUDE.md",
+    "bodyLength": 9,
+    "bodyPreview": "AGENTS.md",
+    "headings": []
+  },
+  {
+    "source": "alirezarezvani/claude-code-skill-factory",
+    "stars": 518,
+    "path": ".github\\CLAUDE.md",
+    "bodyLength": 12665,
+    "bodyPreview": "# .github/CLAUDE.md\r\n\r\nThis file provides guidance for working with GitHub workflows and automation in this repository.\r\n\r\n---\r\n\r\n## 🚨 MANDATORY WORKFLOW REQUIREMENT\r\n\r\n**CRITICAL**: All work on this project MUST follow this workflow. **NO EXCEPTIONS.**\r\n\r\n### Required Process for Every User Request\r\n\r\n1. **PLAN MODE FIRST**\r\n   - Use plan mode to create a detailed implementation plan\r\n   - Break down the work into clear, actionable steps\r\n   - **KEEP PLANS SMALL: 5-10 tasks maximum**\r\n   - Estimate effort and identify potential challenges\r\n\r\n2. **GET USER APPROVAL**\r\n   - Present the plan to the user\r\n   - Wait for explicit approval before proceeding\r\n   - Address any questions or concerns\r\n\r\n3. **CREATE GITHUB ISSUE**\r\n   - Create a GitHub issue with the `plan` label\r\n   - Include the approved plan in the issue body\r\n   - Use markdown checkboxes for tasks: `- [ ] Task name`\r\n   - **MAXIMUM 5-10 TASKS** - The plan-to-issues automation creates one issue per task\r\n   - **For large init",
+    "headings": [
+      {
+        "level": 1,
+        "text": ".github/CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "🚨 MANDATORY WORKFLOW REQUIREMENT"
+      },
+      {
+        "level": 3,
+        "text": "Required Process for Every User Request"
+      },
+      {
+        "level": 3,
+        "text": "Why This Matters"
+      },
+      {
+        "level": 3,
+        "text": "Example Workflows"
+      },
+      {
+        "level": 2,
+        "text": "📋 Task Hierarchy (Plan → Task → Subtask)"
+      },
+      {
+        "level": 3,
+        "text": "Three-Level Structure"
+      },
+      {
+        "level": 3,
+        "text": "Level 1: PLAN Issues"
+      },
+      {
+        "level": 3,
+        "text": "Level 2: TASK Issues"
+      },
+      {
+        "level": 3,
+        "text": "Level 3: SUBTASK Issues"
+      },
+      {
+        "level": 3,
+        "text": "Workflow States & Labels"
+      },
+      {
+        "level": 3,
+        "text": "Smart Bidirectional Synchronization"
+      },
+      {
+        "level": 3,
+        "text": "Monitoring & Automation"
+      },
+      {
+        "level": 4,
+        "text": "1. Workflow Health Monitor (`.github/workflows/workflow-health.yml`)"
+      },
+      {
+        "level": 4,
+        "text": "2. Plan Auto-Close (`.github/workflows/plan-auto-close.yml`)"
+      },
+      {
+        "level": 2,
+        "text": "✅ Plan Completed"
+      },
+      {
+        "level": 4,
+        "text": "3. Hierarchy Dashboard (`.github/workflows/hierarchy-dashboard.yml`)"
+      },
+      {
+        "level": 3,
+        "text": "How to Use the Hierarchy"
+      },
+      {
+        "level": 3,
+        "text": "Best Practices"
+      },
+      {
+        "level": 3,
+        "text": "Examples"
+      },
+      {
+        "level": 2,
+        "text": "Goal"
+      },
+      {
+        "level": 2,
+        "text": "Tasks"
+      },
+      {
+        "level": 2,
+        "text": "Acceptance Criteria"
+      },
+      {
+        "level": 2,
+        "text": "Description"
+      },
+      {
+        "level": 2,
+        "text": "Subtasks"
+      }
+    ]
+  },
+  {
+    "source": "alirezarezvani/claude-code-skill-factory",
+    "stars": 518,
+    "path": "claude-skills-examples\\CLAUDE.md",
+    "bodyLength": 12699,
+    "bodyPreview": "# claude-skills-examples/CLAUDE.md\r\n\r\nThis file provides guidance for working with example skills and understanding skill architecture patterns.\r\n\r\n---\r\n\r\n## Purpose\r\n\r\nThis folder contains **reference skill implementations** that demonstrate how to create specialized capabilities for Claude Code. These examples show professional patterns and best practices for skill development.\r\n\r\n**Key Point**: These are teaching examples - use them to understand skill architecture, then create your own or use the production-ready skills in `generated-skills/`.\r\n\r\n---\r\n\r\n## Skill Architecture\r\n\r\nEach skill follows a standard pattern:\r\n\r\n### Skill Definition (.md file)\r\n\r\n- **Frontmatter**: `name` and `description` in YAML format\r\n- **Capabilities**: What the skill can do\r\n- **Input Requirements**: What data/format is needed\r\n- **Output Formats**: What the skill produces\r\n- **Scripts**: Python files that implement functionality\r\n- **Best Practices**: Guidelines for using the skill\r\n\r\n### Implementati",
+    "headings": [
+      {
+        "level": 1,
+        "text": "claude-skills-examples/CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Purpose"
+      },
+      {
+        "level": 2,
+        "text": "Skill Architecture"
+      },
+      {
+        "level": 3,
+        "text": "Skill Definition (.md file)"
+      },
+      {
+        "level": 3,
+        "text": "Implementation (.py files)"
+      },
+      {
+        "level": 2,
+        "text": "Example Skills Included"
+      },
+      {
+        "level": 3,
+        "text": "1. Analyzing Financial Statements"
+      },
+      {
+        "level": 3,
+        "text": "2. Creating Financial Models"
+      },
+      {
+        "level": 3,
+        "text": "3. Applying Brand Guidelines"
+      },
+      {
+        "level": 2,
+        "text": "Common Development Patterns"
+      },
+      {
+        "level": 3,
+        "text": "1. Data Structure"
+      },
+      {
+        "level": 3,
+        "text": "2. Safe Operations"
+      },
+      {
+        "level": 1,
+        "text": "Calculate profit margin safely"
+      },
+      {
+        "level": 1,
+        "text": "Calculate ROE safely"
+      },
+      {
+        "level": 3,
+        "text": "3. Type Annotations"
+      },
+      {
+        "level": 3,
+        "text": "4. Configuration Constants"
+      },
+      {
+        "level": 2,
+        "text": "How Skills Work"
+      },
+      {
+        "level": 2,
+        "text": "Customization Guidelines"
+      },
+      {
+        "level": 3,
+        "text": "1. Modify the Frontmatter"
+      },
+      {
+        "level": 3,
+        "text": "2. Update Brand Constants"
+      },
+      {
+        "level": 1,
+        "text": "Before"
+      },
+      {
+        "level": 1,
+        "text": "After"
+      },
+      {
+        "level": 3,
+        "text": "3. Adjust Calculations"
+      },
+      {
+        "level": 1,
+        "text": "Generic calculation"
+      },
+      {
+        "level": 1,
+        "text": "Industry-specific (e.g., SaaS)"
+      },
+      {
+        "level": 3,
+        "text": "4. Add New Capabilities"
+      },
+      {
+        "level": 3,
+        "text": "5. Simplify"
+      },
+      {
+        "level": 1,
+        "text": "If users only need basic ratios, remove advanced features"
+      },
+      {
+        "level": 1,
+        "text": "Remove: Monte Carlo simulation, scenario analysis, sensitivity testing"
+      },
+      {
+        "level": 1,
+        "text": "Keep: Basic ratio calculations and interpretation"
+      },
+      {
+        "level": 2,
+        "text": "Key Principles"
+      },
+      {
+        "level": 2,
+        "text": "Testing Skills Locally"
+      },
+      {
+        "level": 3,
+        "text": "Quick Test Process"
+      },
+      {
+        "level": 3,
+        "text": "Example Test"
+      },
+      {
+        "level": 1,
+        "text": "Test financial ratio calculator"
+      },
+      {
+        "level": 2,
+        "text": "Related Resources"
+      },
+      {
+        "level": 2,
+        "text": "Next Steps"
+      }
+    ]
+  },
+  {
+    "source": "alirezarezvani/claude-code-skill-factory",
+    "stars": 518,
+    "path": "CLAUDE.md",
+    "bodyLength": 9966,
+    "bodyPreview": "# CLAUDE.md - Skills Factory Orchestration\r\n\r\nThis file provides top-level guidance for working with this Claude Code Skills Factory repository.\r\n\r\n---\r\n\r\n## Repository Purpose\r\n\r\nThis repository is a **Claude Code Skills factory** - a collection of example skills that demonstrate how to create specialized capabilities for Claude Code. Skills are folders with instructions and resources that Claude loads when relevant to the user's task.\r\n\r\n**Key Point**: This is NOT a development project itself. It's a reference repository that users can customize and extend for their own projects. Focus on helping users understand, adapt, and create their own skills based on these examples.\r\n\r\n---\r\n\r\n## Modular CLAUDE.md Architecture\r\n\r\nThis repository uses **modular CLAUDE.md files** for different contexts. Claude automatically loads the appropriate file based on your working directory.\r\n\r\n### Navigation Map\r\n\r\n| Location | Purpose | When Claude Loads It |\r\n|----------|---------|---------------------",
+    "headings": [
+      {
+        "level": 1,
+        "text": "CLAUDE.md - Skills Factory Orchestration"
+      },
+      {
+        "level": 2,
+        "text": "Repository Purpose"
+      },
+      {
+        "level": 2,
+        "text": "Modular CLAUDE.md Architecture"
+      },
+      {
+        "level": 3,
+        "text": "Navigation Map"
+      },
+      {
+        "level": 2,
+        "text": "Repository Structure"
+      },
+      {
+        "level": 2,
+        "text": "Key Principles"
+      },
+      {
+        "level": 3,
+        "text": "0. Critical Validation Rule ⚠️"
+      },
+      {
+        "level": 3,
+        "text": "1. Don't Overengineer"
+      },
+      {
+        "level": 3,
+        "text": "2. Edit Existing Files"
+      },
+      {
+        "level": 3,
+        "text": "3. Validate Inputs"
+      },
+      {
+        "level": 3,
+        "text": "4. Document Assumptions"
+      },
+      {
+        "level": 3,
+        "text": "5. Industry Context"
+      },
+      {
+        "level": 2,
+        "text": "Quick Reference"
+      },
+      {
+        "level": 3,
+        "text": "Factory Templates"
+      },
+      {
+        "level": 3,
+        "text": "Installation Locations"
+      },
+      {
+        "level": 2,
+        "text": "Common Workflows"
+      },
+      {
+        "level": 3,
+        "text": "Create a New Skill"
+      },
+      {
+        "level": 3,
+        "text": "Create a New Agent"
+      },
+      {
+        "level": 3,
+        "text": "Create a Slash Command"
+      },
+      {
+        "level": 3,
+        "text": "Create a Hook"
+      },
+      {
+        "level": 3,
+        "text": "Work with GitHub Issues"
+      },
+      {
+        "level": 2,
+        "text": "Key Files to Know"
+      },
+      {
+        "level": 3,
+        "text": "Documentation"
+      },
+      {
+        "level": 3,
+        "text": "Templates"
+      },
+      {
+        "level": 3,
+        "text": "Examples"
+      },
+      {
+        "level": 2,
+        "text": "Getting Help"
+      },
+      {
+        "level": 3,
+        "text": "Context-Specific Guidance"
+      },
+      {
+        "level": 3,
+        "text": "External Resources"
+      },
+      {
+        "level": 2,
+        "text": "File Organization"
+      },
+      {
+        "level": 3,
+        "text": "What Goes Where"
+      },
+      {
+        "level": 3,
+        "text": "Subfolder CLAUDE.md Files"
+      }
+    ]
+  },
+  {
+    "source": "alirezarezvani/claude-code-skill-factory",
+    "stars": 518,
+    "path": "documentation\\CLAUDE.md",
+    "bodyLength": 9190,
+    "bodyPreview": "# documentation/CLAUDE.md\r\n\r\nThis file provides guidance for working with documentation, references, and factory templates in this repository.\r\n\r\n---\r\n\r\n## Documentation Structure\r\n\r\nThe `documentation/` folder contains two main subdirectories:\r\n\r\n### references/\r\nOfficial documentation and reference materials:\r\n\r\n- **[claude-skills-instructions.md](references/claude-skills-instructions.md)** - Complete Claude Skills documentation\r\n- **[claude-agents-instructions.md](references/claude-agents-instructions.md)** - Complete Claude Agents documentation\r\n- **[openai-codex-cli-instructions.md](references/openai-codex-cli-instructions.md)** - Complete OpenAI Codex CLI reference\r\n- **[slash-commands-instructions.md](references/slash-commands-instructions.md)** - Slash commands overview\r\n- **[slash-command-code-review-example.md](references/slash-command-code-review-example.md)** - Code review command example\r\n- **[slash-command-codebase-analysis-example.md](references/slash-command-codebase-an",
+    "headings": [
+      {
+        "level": 1,
+        "text": "documentation/CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Documentation Structure"
+      },
+      {
+        "level": 3,
+        "text": "references/"
+      },
+      {
+        "level": 3,
+        "text": "templates/"
+      },
+      {
+        "level": 2,
+        "text": "Templates for Generation"
+      },
+      {
+        "level": 3,
+        "text": "SKILLS_FACTORY_PROMPT.md"
+      },
+      {
+        "level": 3,
+        "text": "AGENTS_FACTORY_PROMPT.md"
+      },
+      {
+        "level": 3,
+        "text": "PROMPTS_FACTORY_PROMPT.md"
+      },
+      {
+        "level": 3,
+        "text": "MASTER_SLASH_COMMANDS_PROMPT.md"
+      },
+      {
+        "level": 2,
+        "text": "Key Differences"
+      },
+      {
+        "level": 2,
+        "text": "Installation Locations"
+      },
+      {
+        "level": 3,
+        "text": "Skills"
+      },
+      {
+        "level": 3,
+        "text": "Agents"
+      },
+      {
+        "level": 3,
+        "text": "Slash Commands"
+      },
+      {
+        "level": 2,
+        "text": "Documentation Best Practices"
+      },
+      {
+        "level": 3,
+        "text": "When Creating Documentation"
+      },
+      {
+        "level": 3,
+        "text": "When Using Templates"
+      },
+      {
+        "level": 3,
+        "text": "When Organizing Documentation"
+      },
+      {
+        "level": 2,
+        "text": "Related Resources"
+      },
+      {
+        "level": 2,
+        "text": "External Links"
+      }
+    ]
+  },
+  {
+    "source": "alirezarezvani/claude-code-skill-factory",
+    "stars": 518,
+    "path": "generated-skills\\CLAUDE.md",
+    "bodyLength": 22260,
+    "bodyPreview": "# generated-skills/CLAUDE.md\r\n\r\nThis file provides guidance for working with production-ready generated skills in this repository.\r\n\r\n---\r\n\r\n## Production-Ready Skills Catalog\r\n\r\nThe `generated-skills/` folder contains complete, production-ready skills created using the Skills Factory Prompt template. These skills demonstrate professional-grade implementations and can be used as-is or customized for specific needs.\r\n\r\n---\r\n\r\n## ⚠️ CRITICAL: Skill Generation Standards\r\n\r\n### Critical Validation Rule\r\n\r\n**\"Always validate your output against official native examples before declaring complete.\"**\r\n\r\nWhen generating skills in this folder:\r\n1. Compare output against official Anthropic documentation\r\n2. Check reference examples in `../documentation/references/`\r\n3. Verify all required sections/fields are present (e.g., project structure diagrams for CLAUDE.md skills)\r\n4. Cross-check against similar generated examples in this folder\r\n5. **Never assume completion without validation**\r\n\r\nThis p",
+    "headings": [
+      {
+        "level": 1,
+        "text": "generated-skills/CLAUDE.md"
+      },
+      {
+        "level": 2,
+        "text": "Production-Ready Skills Catalog"
+      },
+      {
+        "level": 2,
+        "text": "⚠️ CRITICAL: Skill Generation Standards"
+      },
+      {
+        "level": 3,
+        "text": "Critical Validation Rule"
+      },
+      {
+        "level": 3,
+        "text": "File Inclusion Rules"
+      },
+      {
+        "level": 3,
+        "text": "What MUST BE INCLUDED in skill folders:"
+      },
+      {
+        "level": 3,
+        "text": "What MUST NEVER be included:"
+      },
+      {
+        "level": 3,
+        "text": "What MUST NEVER be in generated-skills/ root:"
+      },
+      {
+        "level": 3,
+        "text": "Cleanup Process (MANDATORY before completion):"
+      },
+      {
+        "level": 3,
+        "text": "File Creation Rules:"
+      },
+      {
+        "level": 2,
+        "text": "Available Skills"
+      },
+      {
+        "level": 3,
+        "text": "1. AWS Solution Architect (53 KB)"
+      },
+      {
+        "level": 3,
+        "text": "2. Content Trend Researcher (35 KB)"
+      },
+      {
+        "level": 3,
+        "text": "3. Microsoft 365 Tenant Manager (40 KB)"
+      },
+      {
+        "level": 3,
+        "text": "4. Psychology Advisor (31 KB)"
+      },
+      {
+        "level": 3,
+        "text": "5. Agent Factory (12 KB)"
+      },
+      {
+        "level": 3,
+        "text": "6. Prompt Factory (427 KB)"
+      },
+      {
+        "level": 3,
+        "text": "7. Slash Command Factory v2.0 (26 KB) 🆕"
+      },
+      {
+        "level": 3,
+        "text": "8. Hook Factory v2.0 (92 KB) 🆕"
+      },
+      {
+        "level": 3,
+        "text": "9. CLAUDE.md Enhancer (50 KB) 🆕"
+      },
+      {
+        "level": 2,
+        "text": "Installation"
+      },
+      {
+        "level": 3,
+        "text": "General Installation Process"
+      },
+      {
+        "level": 3,
+        "text": "Example"
+      },
+      {
+        "level": 1,
+        "text": "Install AWS Solution Architect skill (personal)"
+      },
+      {
+        "level": 1,
+        "text": "Install Prompt Factory skill (project)"
+      },
+      {
+        "level": 1,
+        "text": "Restart Claude Code"
+      },
+      {
+        "level": 1,
+        "text": "Skill will be automatically loaded when relevant"
+      },
+      {
+        "level": 2,
+        "text": "Customization"
+      },
+      {
+        "level": 2,
+        "text": "Skill Size Reference"
+      },
+      {
+        "level": 2,
+        "text": "Related Resources"
+      },
+      {
+        "level": 2,
+        "text": "Support"
+      }
+    ]
+  },
+  {
+    "source": "fcakyon/claude-codex-settings",
+    "stars": 430,
+    "path": "CLAUDE.md",
+    "bodyLength": 6456,
+    "bodyPreview": "# Claude Code Settings\r\n\r\nGuidance for Claude Code and other AI tools working in this repository.\r\n\r\n## AI Guidance\r\n\r\n- After receiving tool results, carefully reflect on their quality and determine optimal next steps before proceeding. Use your thinking to plan and iterate based on this new information, and then take the best next action.\r\n- For maximum efficiency, whenever you need to perform multiple independent operations, invoke all relevant tools simultaneously rather than sequentially.\r\n- Before you finish, please verify your solution\r\n- Do what has been asked; nothing more, nothing less.\r\n- NEVER create new files unless they're absolutely necessary for achieving your goal.\r\n- ALWAYS prefer editing an existing file to creating a new one.\r\n- NEVER proactively create documentation files (\\*.md) or README files. Only create documentation files if explicitly requested by the User.\r\n- Reuse existing code wherever possible and minimize unnecessary arguments.\r\n- Look for opportunities",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Claude Code Settings"
+      },
+      {
+        "level": 2,
+        "text": "AI Guidance"
+      },
+      {
+        "level": 2,
+        "text": "MCP Tools"
+      },
+      {
+        "level": 2,
+        "text": "Python Coding"
+      },
+      {
+        "level": 2,
+        "text": "Git and Pull Request Workflows"
+      },
+      {
+        "level": 3,
+        "text": "Commit Messages"
+      },
+      {
+        "level": 3,
+        "text": "Pull Requests"
+      },
+      {
+        "level": 3,
+        "text": "Commands"
+      }
+    ]
+  },
+  {
+    "source": "zxdxjtu/claudecode-rule2hook",
+    "stars": 407,
+    "path": "CLAUDE.md",
+    "bodyLength": 580,
+    "bodyPreview": "# Project Rules\r\n\r\n## Code Quality\r\n- Format Python files with `black` after editing .py files\r\n- Run `prettier --write` on JavaScript and TypeScript files after modifications\r\n- Check for console.log statements before committing JavaScript code\r\n\r\n## Development Workflow\r\n- Run `git status` when finishing any task\r\n- Execute `npm test` after modifying files in the tests/ directory\r\n- Clear build cache when .env file is modified\r\n\r\n## Security\r\n- Scan for hardcoded API keys before saving configuration files\r\n- Validate environment variables before running deployment scripts",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Project Rules"
+      },
+      {
+        "level": 2,
+        "text": "Code Quality"
+      },
+      {
+        "level": 2,
+        "text": "Development Workflow"
+      },
+      {
+        "level": 2,
+        "text": "Security"
+      }
+    ]
+  },
+  {
+    "source": "trailofbits/skills",
+    "stars": 0,
+    "path": "CLAUDE.md",
+    "bodyLength": 8994,
+    "bodyPreview": "# Contributing Skills\r\n\r\n## Resources\r\n\r\n**Official Anthropic documentation (always check these first):**\r\n\r\n- [Claude Code Plugins](https://code.claude.com/docs/en/plugins)\r\n- [Agent Skills](https://code.claude.com/docs/en/skills)\r\n- [Best Practices](https://code.claude.com/docs/en/skills#best-practices)\r\n- [Skill Authoring Best Practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) — progressive disclosure, degrees of freedom, workflow checklists\r\n- [The Complete Guide to Building Skills](https://resources.anthropic.com/hubfs/The-Complete-Guide-to-Building-Skill-for-Claude.pdf) ([text](https://gist.github.com/liskl/269ae33835ab4bfdd6140f0beb909873)) — evaluation-driven development, iterative testing\r\n\r\n**Reference skills** - learn by example at different complexity levels:\r\n\r\n| Complexity | Skill | What It Demonstrates |\r\n|------------|-------|---------------------|\r\n| **Basic** | [ask-questions-if-underspecified](plugins/ask-questions-if-undersp",
+    "headings": [
+      {
+        "level": 1,
+        "text": "Contributing Skills"
+      },
+      {
+        "level": 2,
+        "text": "Resources"
+      },
+      {
+        "level": 2,
+        "text": "Technical Reference"
+      },
+      {
+        "level": 3,
+        "text": "Plugin Structure"
+      },
+      {
+        "level": 3,
+        "text": "Frontmatter"
+      },
+      {
+        "level": 3,
+        "text": "Naming Conventions"
+      },
+      {
+        "level": 3,
+        "text": "Path Handling"
+      },
+      {
+        "level": 3,
+        "text": "Python Scripts"
+      },
+      {
+        "level": 3,
+        "text": "Hooks"
+      },
+      {
+        "level": 2,
+        "text": "Quality Standards"
+      },
+      {
+        "level": 3,
+        "text": "Description Quality"
+      },
+      {
+        "level": 3,
+        "text": "Value-Add"
+      },
+      {
+        "level": 3,
+        "text": "Scope Boundaries"
+      },
+      {
+        "level": 3,
+        "text": "Required Sections"
+      },
+      {
+        "level": 2,
+        "text": "When to Use"
+      },
+      {
+        "level": 2,
+        "text": "When NOT to Use"
+      },
+      {
+        "level": 3,
+        "text": "Security Skills"
+      },
+      {
+        "level": 2,
+        "text": "Rationalizations to Reject"
+      },
+      {
+        "level": 3,
+        "text": "Content Organization"
+      },
+      {
+        "level": 3,
+        "text": "Progressive Disclosure Pattern"
+      },
+      {
+        "level": 2,
+        "text": "Quick Start"
+      },
+      {
+        "level": 2,
+        "text": "Advanced Usage"
+      },
+      {
+        "level": 2,
+        "text": "API Reference"
+      },
+      {
+        "level": 2,
+        "text": "PR Checklist"
+      }
+    ]
+  },
+  {
+    "source": "vercel-labs/agent-skills",
+    "stars": 0,
+    "path": "CLAUDE.md",
+    "bodyLength": 9,
+    "bodyPreview": "AGENTS.md",
+    "headings": []
+  }
+]
