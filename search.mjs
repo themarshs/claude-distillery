@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * search.mjs — BM25 full-text search over distillery assets
+ * search.mjs — Hybrid search (BM25 + vector) over distillery assets
  *
- * v2: Full body search, multi-tags, CJK support, stars weight 15%
+ * v3: Orama hybrid mode — BM25 full-text + cosine similarity
  *
  * Usage: node search.mjs "query" [options]
  *   --type <type>          Filter: skill, rule, agent, claude-md, hook
@@ -11,15 +11,18 @@
  *   --category <cat>       Filter by source repo category
  *   --min-stars <n>        Minimum GitHub stars
  *   --source <owner/repo>  Filter by source repository
+ *   --mode <mode>          Search mode: hybrid (default), fulltext, vector
  *   --json                 JSON output
  *   -h, --help             Show help
  */
 
 import { create, load, search } from '@orama/orama';
+import { pipeline } from '@huggingface/transformers';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
 const OUTPUT_DIR = 'D:/ai/distillery/output';
+const EMBEDDING_DIM = 384;
 
 const SCHEMA = {
   type: 'enum',
@@ -33,7 +36,12 @@ const SCHEMA = {
   stars: 'number',
   path: 'string',
   bodyLength: 'number',
+  embedding: `vector[${EMBEDDING_DIM}]`,
 };
+
+/** Fallback schema if index was built without vectors */
+const SCHEMA_NO_VECTORS = { ...SCHEMA };
+delete SCHEMA_NO_VECTORS.embedding;
 
 /** CJK-aware tokenizer (must match build-index.mjs) */
 function createHybridTokenizer() {
@@ -64,7 +72,6 @@ function createHybridTokenizer() {
   };
 }
 
-/** Normalize plural type names to singular */
 const TYPE_MAP = {
   skills: 'skill', skill: 'skill',
   rules: 'rule', rule: 'rule',
@@ -74,7 +81,7 @@ const TYPE_MAP = {
 };
 
 function parseArgs(argv) {
-  const args = { query: '', type: null, top: 10, tag: null, category: null, minStars: 0, source: null, json: false };
+  const args = { query: '', type: null, top: 10, tag: null, category: null, minStars: 0, source: null, mode: 'hybrid', json: false };
   const positional = [];
 
   for (let i = 2; i < argv.length; i++) {
@@ -88,6 +95,7 @@ function parseArgs(argv) {
     else if (arg === '--category' && argv[i + 1]) args.category = argv[++i];
     else if (arg === '--min-stars' && argv[i + 1]) args.minStars = parseInt(argv[++i], 10);
     else if (arg === '--source' && argv[i + 1]) args.source = argv[++i];
+    else if (arg === '--mode' && argv[i + 1]) args.mode = argv[++i].toLowerCase();
     else if (arg === '--json') args.json = true;
     else if (arg === '--help' || arg === '-h') { printHelp(); process.exit(0); }
     else positional.push(arg);
@@ -99,7 +107,7 @@ function parseArgs(argv) {
 
 function printHelp() {
   console.log(`
-Distillery Search v2 — BM25 full-text search over 2,000+ community assets
+Distillery Search v3 — Hybrid search (BM25 + vector) over 2,000+ community assets
 
 Usage: node search.mjs "query" [options]
 
@@ -110,21 +118,37 @@ Options:
   --category <cat>       Filter by source repo category (full-setup, etc.)
   --min-stars <n>        Minimum GitHub stars
   --source <owner/repo>  Filter by source repository
+  --mode <mode>          Search mode: hybrid (default), fulltext, vector
   --json                 Output as JSON array
   -h, --help             Show this help
 
-Available tags:
-  testing, debugging, devops, security, frontend, backend, planning,
-  documentation, git-workflow, code-quality, research, orchestration,
-  knowledge-management, cloud, language-specific, general
+Search modes:
+  hybrid     BM25 + vector similarity (best quality, slower first run)
+  fulltext   BM25 only (fast, keyword-based)
+  vector     Vector similarity only (semantic, concept-based)
 
 Examples:
   node search.mjs "security review"
-  node search.mjs "testing" --type skill --top 5
-  node search.mjs "docker" --min-stars 1000
-  node search.mjs "error handling" --tag debugging
-  node search.mjs "错误处理" --json
+  node search.mjs "how to handle errors" --mode hybrid
+  node search.mjs "testing" --type skill --mode fulltext
+  node search.mjs "密钥管理" --json
 `);
+}
+
+/** Singleton embedding model — loaded once, reused across queries */
+let _extractor = null;
+async function getExtractor() {
+  if (!_extractor) {
+    _extractor = await pipeline('feature-extraction', 'Xenova/all-MiniLM-L6-v2');
+  }
+  return _extractor;
+}
+
+/** Generate query embedding */
+async function embedQuery(text) {
+  const extractor = await getExtractor();
+  const result = await extractor(text, { pooling: 'mean', normalize: true });
+  return Array.from(result.data.slice(0, EMBEDDING_DIM));
 }
 
 async function main() {
@@ -144,30 +168,68 @@ async function main() {
     console.error('Index not found. Run: node build-index.mjs');
     process.exit(1);
   }
+
+  // Detect if index has vectors by checking the raw data
+  const hasVectors = JSON.stringify(rawData).includes('"embedding"');
+  const schema = hasVectors ? SCHEMA : SCHEMA_NO_VECTORS;
+
+  // If user wants hybrid/vector but index has no vectors, fall back to fulltext
+  let effectiveMode = args.mode;
+  if (!hasVectors && (effectiveMode === 'hybrid' || effectiveMode === 'vector')) {
+    console.error(`Note: Index has no vectors. Falling back to fulltext mode.`);
+    console.error(`  Rebuild with vectors: node build-index.mjs`);
+    effectiveMode = 'fulltext';
+  }
+
   const tokenizer = createHybridTokenizer();
-  const db = await create({ schema: SCHEMA, components: { tokenizer } });
+  const db = await create({ schema, components: { tokenizer } });
   await load(db, rawData);
 
-  // Build where clause for enum/number fields
+  // Build where clause
   const where = {};
   if (args.type) where.type = { eq: args.type };
   if (args.minStars) where.stars = { gte: args.minStars };
   if (args.category) where.category = { eq: args.category };
 
-  // BM25 search with field boosts
-  // v2: search full body, name still highest boost
-  const searchParams = {
-    term: args.query,
-    properties: ['name', 'description', 'body', 'headings', 'tags'],
-    boost: { name: 3, description: 2, headings: 1.5, tags: 1.5, body: 1 },
-    limit: Math.max(args.top * 3, 50), // over-fetch for re-ranking
-  };
+  // Build search params based on mode
+  const limit = Math.max(args.top * 3, 50);
+  let searchParams;
+
+  if (effectiveMode === 'hybrid') {
+    const queryVec = await embedQuery(args.query);
+    searchParams = {
+      mode: 'hybrid',
+      term: args.query,
+      properties: ['name', 'description', 'body', 'headings', 'tags'],
+      boost: { name: 3, description: 2, headings: 1.5, tags: 1.5, body: 1 },
+      vector: { value: queryVec, property: 'embedding' },
+      hybridWeights: { text: 0.6, vector: 0.4 },
+      similarity: 0.3, // low threshold to get enough candidates for re-ranking
+      limit,
+    };
+  } else if (effectiveMode === 'vector') {
+    const queryVec = await embedQuery(args.query);
+    searchParams = {
+      mode: 'vector',
+      vector: { value: queryVec, property: 'embedding' },
+      similarity: 0.3,
+      limit,
+    };
+  } else {
+    // fulltext
+    searchParams = {
+      term: args.query,
+      properties: ['name', 'description', 'body', 'headings', 'tags'],
+      boost: { name: 3, description: 2, headings: 1.5, tags: 1.5, body: 1 },
+      limit,
+    };
+  }
+
   if (Object.keys(where).length > 0) searchParams.where = where;
 
   const results = await search(db, searchParams);
 
-  // Post-filter (source/tag are strings, can't use where) and re-rank
-  // v2: stars weight reduced from 0.3 to 0.15
+  // Post-filter and re-rank with stars bonus (15%)
   let hits = results.hits
     .filter(h => {
       if (args.source && !h.document.source.includes(args.source)) return false;
@@ -176,7 +238,7 @@ async function main() {
     })
     .map(h => ({
       ...h.document,
-      bm25Score: h.score,
+      searchScore: h.score,
       finalScore: h.score * 0.85 + Math.log10(Math.max(h.document.stars, 1)) * 0.15,
     }))
     .sort((a, b) => b.finalScore - a.finalScore)
@@ -184,8 +246,7 @@ async function main() {
 
   // Output
   if (args.json) {
-    // Exclude full body from JSON output to keep it readable
-    const output = hits.map(({ body, ...rest }) => rest);
+    const output = hits.map(({ body, embedding, ...rest }) => rest);
     console.log(JSON.stringify(output, null, 2));
     return;
   }
@@ -195,7 +256,8 @@ async function main() {
     return;
   }
 
-  console.log(`\n${hits.length} results for "${args.query}" (${results.count} total matches)\n`);
+  const modeLabel = effectiveMode === 'hybrid' ? 'hybrid (BM25+vector)' : effectiveMode;
+  console.log(`\n${hits.length} results for "${args.query}" [${modeLabel}] (${results.count} total matches)\n`);
 
   // Table output
   const W = { rank: 4, score: 8, type: 10, stars: 7, name: 30, source: 32 };
